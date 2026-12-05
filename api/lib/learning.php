@@ -37,7 +37,7 @@ function unlock_all_user(int $userId): bool
 {
     static $cache = [];
     if (isset($cache[$userId])) return $cache[$userId];
-    $list = array_filter(array_map(fn($e) => mb_strtolower(trim($e)), explode(',', (string)setting('unlock_all_emails', 'demo.student@thecuppingacademy.co.za'))));
+    $list = array_filter(array_map(fn($e) => mb_strtolower(trim($e)), explode(',', (string)setting('unlock_all_emails', 'demo.student@thecuppingacademy.co.za,muhammed@jeeniusmarketing.com'))));
     $email = mb_strtolower((string)val('SELECT email FROM users WHERE id = ?', [$userId]));
     return $cache[$userId] = $email !== '' && in_array($email, $list, true);
 }
