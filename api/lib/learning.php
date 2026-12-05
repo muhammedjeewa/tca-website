@@ -22,6 +22,19 @@ function has_access(?array $enr): bool
 }
 
 /**
+ * Preview accounts see every module unlocked (for the academy to review the whole course).
+ * Listed by email in the `unlock_all_emails` setting (comma separated); the demo student is included by default.
+ */
+function unlock_all_user(int $userId): bool
+{
+    static $cache = [];
+    if (isset($cache[$userId])) return $cache[$userId];
+    $list = array_filter(array_map(fn($e) => mb_strtolower(trim($e)), explode(',', (string)setting('unlock_all_emails', 'demo.student@thecuppingacademy.co.za'))));
+    $email = mb_strtolower((string)val('SELECT email FROM users WHERE id = ?', [$userId]));
+    return $cache[$userId] = $email !== '' && in_array($email, $list, true);
+}
+
+/**
  * Full progress picture for one student in one course.
  * A module unlocks when every lesson of the previous module is complete AND its quiz is passed.
  */
@@ -47,6 +60,7 @@ function course_state(int $userId, int $courseId): array
 
     $out = [];
     $prevComplete = true;
+    $openAll = unlock_all_user($userId);
     $totalL = 0; $doneL = 0; $minutesDone = 0; $modsDone = 0; $scores = [];
     $next = null;
     foreach ($mods as $m) {
@@ -55,7 +69,7 @@ function course_state(int $userId, int $courseId): array
         $ld = count(array_filter($ls, fn($l) => $l['completed']));
         $hasQuiz = ($qcount[$id] ?? 0) > 0;
         $passed = $hasQuiz ? !empty($best[$id]['passed']) : true;
-        $unlocked = $prevComplete;
+        $unlocked = $prevComplete || $openAll;
         $complete = $ld === count($ls) && $passed;
         $bestScore = isset($best[$id]) ? (int)$best[$id]['best'] : null;
         if ($bestScore !== null) $scores[] = $bestScore;
