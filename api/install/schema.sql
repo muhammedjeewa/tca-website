@@ -1,0 +1,259 @@
+-- The Cupping Academy · MySQL 8 / MariaDB 10.4+ schema (utf8mb4)
+SET NAMES utf8mb4;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  role ENUM('super_admin','admin','instructor','finance','support','student') NOT NULL DEFAULT 'student',
+  first_name VARCHAR(80) NOT NULL,
+  last_name VARCHAR(80) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  password_hash VARCHAR(255) NOT NULL,
+  status ENUM('active','suspended') NOT NULL DEFAULT 'active',
+  nudges TINYINT(1) NOT NULL DEFAULT 1,
+  last_login_at DATETIME NULL,
+  last_active_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_role (role)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_token (token_hash),
+  CONSTRAINT fk_pr_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  k CHAR(64) NOT NULL,
+  window_start INT UNSIGNED NOT NULL,
+  hits INT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (k, window_start)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS settings (
+  k VARCHAR(60) PRIMARY KEY,
+  v VARCHAR(500) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS courses (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(120) NOT NULL UNIQUE,
+  title VARCHAR(200) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  active TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS modules (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  course_id INT UNSIGNED NOT NULL,
+  num VARCHAR(4) NOT NULL,
+  sort INT NOT NULL DEFAULT 0,
+  title VARCHAR(160) NOT NULL,
+  tag VARCHAR(40) NOT NULL DEFAULT '',
+  icon VARCHAR(30) NOT NULL DEFAULT 'book',
+  summary TEXT,
+  CONSTRAINT fk_mod_course FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lessons (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  module_id INT UNSIGNED NOT NULL,
+  sort INT NOT NULL DEFAULT 0,
+  title VARCHAR(200) NOT NULL,
+  minutes SMALLINT UNSIGNED NOT NULL DEFAULT 10,
+  notes MEDIUMTEXT,
+  video_url VARCHAR(500) NOT NULL DEFAULT '',
+  CONSTRAINT fk_les_mod FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lesson_videos (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  lesson_id INT UNSIGNED NOT NULL,
+  title VARCHAR(160) NOT NULL,
+  url VARCHAR(500) NOT NULL,
+  sort INT NOT NULL DEFAULT 0,
+  CONSTRAINT fk_vid_les FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lesson_resources (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  lesson_id INT UNSIGNED NOT NULL,
+  title VARCHAR(160) NOT NULL,
+  url VARCHAR(500) NOT NULL,
+  sort INT NOT NULL DEFAULT 0,
+  CONSTRAINT fk_res_les FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS quiz_questions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  module_id INT UNSIGNED NOT NULL,
+  sort INT NOT NULL DEFAULT 0,
+  question VARCHAR(500) NOT NULL,
+  options TEXT NOT NULL,
+  answer TINYINT UNSIGNED NOT NULL,
+  CONSTRAINT fk_q_mod FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS products (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(120) NOT NULL UNIQUE,
+  name VARCHAR(160) NOT NULL,
+  category VARCHAR(60) NOT NULL,
+  type ENUM('physical','course','external') NOT NULL DEFAULT 'physical',
+  course_id INT UNSIGNED NULL,
+  price DECIMAL(10,2) NULL,
+  stock INT NULL,
+  short VARCHAR(220) NOT NULL DEFAULT '',
+  description TEXT,
+  features TEXT,
+  image VARCHAR(500) NOT NULL DEFAULT '',
+  badge VARCHAR(30) NOT NULL DEFAULT '',
+  url VARCHAR(500) NOT NULL DEFAULT '',
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  sample TINYINT(1) NOT NULL DEFAULT 0,
+  sort INT NOT NULL DEFAULT 0,
+  CONSTRAINT fk_prod_course FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  number VARCHAR(40) NOT NULL UNIQUE,
+  user_id INT UNSIGNED NULL,
+  first_name VARCHAR(80) NOT NULL,
+  last_name VARCHAR(80) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  delivery_method ENUM('courier','collect','digital') NOT NULL,
+  street VARCHAR(160) NOT NULL DEFAULT '',
+  unit VARCHAR(120) NOT NULL DEFAULT '',
+  suburb VARCHAR(80) NOT NULL DEFAULT '',
+  city VARCHAR(80) NOT NULL DEFAULT '',
+  province VARCHAR(40) NOT NULL DEFAULT '',
+  postal_code VARCHAR(4) NOT NULL DEFAULT '',
+  notes TEXT,
+  subtotal DECIMAL(10,2) NOT NULL,
+  shipping DECIMAL(10,2) NOT NULL DEFAULT 0,
+  total DECIMAL(10,2) NOT NULL,
+  status ENUM('awaiting_payment','paid','processing','shipped','delivered','cancelled','refunded') NOT NULL DEFAULT 'awaiting_payment',
+  tracking VARCHAR(120) NOT NULL DEFAULT '',
+  admin_notes TEXT,
+  created_at DATETIME NOT NULL,
+  paid_at DATETIME NULL,
+  KEY idx_status (status),
+  CONSTRAINT fk_ord_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_id INT UNSIGNED NOT NULL,
+  product_id INT UNSIGNED NULL,
+  name VARCHAR(160) NOT NULL,
+  unit_price DECIMAL(10,2) NOT NULL,
+  qty SMALLINT UNSIGNED NOT NULL,
+  CONSTRAINT fk_oi_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  CONSTRAINT fk_oi_prod FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS payments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  order_id INT UNSIGNED NOT NULL,
+  provider VARCHAR(30) NOT NULL,
+  reference VARCHAR(100) NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  status VARCHAR(30) NOT NULL,
+  raw MEDIUMTEXT NULL,
+  recorded_by INT UNSIGNED NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_ref (reference),
+  CONSTRAINT fk_pay_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS enrolments (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  course_id INT UNSIGNED NOT NULL,
+  order_id INT UNSIGNED NULL,
+  status ENUM('pending_payment','active','suspended','revoked') NOT NULL DEFAULT 'pending_payment',
+  nudge_level TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  last_nudge_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  activated_at DATETIME NULL,
+  completed_at DATETIME NULL,
+  KEY idx_user_course (user_id, course_id),
+  CONSTRAINT fk_en_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_en_course FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
+  CONSTRAINT fk_en_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS lesson_progress (
+  user_id INT UNSIGNED NOT NULL,
+  lesson_id INT UNSIGNED NOT NULL,
+  completed_at DATETIME NOT NULL,
+  PRIMARY KEY (user_id, lesson_id),
+  CONSTRAINT fk_lp_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_lp_les FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS lesson_views (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  lesson_id INT UNSIGNED NOT NULL,
+  viewed_at DATETIME NOT NULL,
+  KEY idx_user (user_id),
+  CONSTRAINT fk_lv_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_lv_les FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS quiz_attempts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  module_id INT UNSIGNED NOT NULL,
+  score TINYINT UNSIGNED NOT NULL,
+  passed TINYINT(1) NOT NULL,
+  answers TEXT,
+  created_at DATETIME NOT NULL,
+  KEY idx_user_mod (user_id, module_id),
+  CONSTRAINT fk_qa_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_qa_mod FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS notifications (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  type VARCHAR(60) NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  body TEXT,
+  emailed TINYINT(1) NOT NULL DEFAULT 0,
+  read_at DATETIME NULL,
+  created_at DATETIME NOT NULL,
+  KEY idx_user_type (user_id, type),
+  CONSTRAINT fk_no_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  topic VARCHAR(80) NOT NULL DEFAULT '',
+  message TEXT NOT NULL,
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  read_at DATETIME NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS activity_log (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NULL,
+  action VARCHAR(60) NOT NULL,
+  details VARCHAR(500) NOT NULL DEFAULT '',
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL,
+  KEY idx_action (action),
+  KEY idx_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

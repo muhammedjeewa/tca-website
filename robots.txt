@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /portal
+Disallow: /api/
+Disallow: /cart
+Disallow: /checkout
+Sitemap: https://www.thecuppingacademy.co.za/sitemap.xml

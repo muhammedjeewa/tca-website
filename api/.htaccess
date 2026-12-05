@@ -1,0 +1,14 @@
+# The Cupping Academy API router
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /api/
+  # Never serve internals directly
+  RewriteRule ^(lib|routes|install|cron)(/|$) - [F,L]
+  RewriteRule ^config\.local\.php$ - [F,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(.*)$ index.php?__route=$1 [QSA,L]
+</IfModule>
+<FilesMatch "\.(sql|json|md|log|sample)$">
+  Require all denied
+</FilesMatch>

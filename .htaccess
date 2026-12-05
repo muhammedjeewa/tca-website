@@ -1,0 +1,70 @@
+# ==================================================================
+# The Cupping Academy · Hostinger (Apache/LiteSpeed) configuration
+# ==================================================================
+Options -Indexes
+ServerSignature Off
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and www
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^thecuppingacademy\.co\.za$ [NC]
+  RewriteRule ^ https://www.thecuppingacademy.co.za%{REQUEST_URI} [L,R=301]
+
+  # Old site URLs → new pages
+  RewriteRule ^index\.html$ / [L,R=301]
+  RewriteRule ^story\.html$ /about [L,R=301]
+  RewriteRule ^courses\.html$ /courses [L,R=301]
+  RewriteRule ^how-it-works\.html$ /how-it-works [L,R=301]
+  RewriteRule ^why-us\.html$ /why-us [L,R=301]
+  RewriteRule ^contact\.html$ /contact [L,R=301]
+  RewriteRule ^checkout\.html$ /start-learning [L,R=301]
+  RewriteRule ^learning\.html$ /portal [L,R=301]
+  RewriteRule ^privacy-policy\.html$ /privacy [L,R=301]
+  RewriteRule ^user-agreement\.html$ /terms [L,R=301]
+
+  # Block hidden files, backups and config
+  RewriteRule (^|/)\.(?!well-known) - [F,L]
+  RewriteRule \.(bak|sql|log|ini|env|sh|sample)$ - [F,L]
+
+  # API is handled by api/.htaccess
+  RewriteRule ^api/ - [L]
+
+  # Single-page app: everything else that is not a real file → index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(self)"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://drive.google.com; form-action 'self' https://checkout.paystack.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+
+  # Long cache for fingerprinted build assets, short for HTML
+  <FilesMatch "\.(js|css|woff2?|webp|png|jpg|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/manifest+json
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>

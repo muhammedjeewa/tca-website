@@ -1,0 +1,10 @@
+/story.html          /about          301
+/courses.html        /courses        301
+/how-it-works.html   /how-it-works   301
+/why-us.html         /why-us         301
+/contact.html        /contact        301
+/checkout.html       /start-learning 301
+/learning.html       /portal         301
+/privacy-policy.html /privacy        301
+/user-agreement.html /terms          301
+/*                   /index.html     200

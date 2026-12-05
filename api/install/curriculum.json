@@ -1,0 +1,1239 @@
+{
+ "course": {
+  "slug": "cupping-practitioner-programme",
+  "title": "Cupping Therapy Practitioner Programme",
+  "subtitle": "The complete eight-module academy programme",
+  "price": 6000,
+  "pass_mark": 70,
+  "description": "Eight protocols that take you from the origins of Hijama to your professional arsenal, zero-compromise safety, the science of wet cupping, the meridian grid, anatomy, the live TCA session and the new-patient checklist."
+ },
+ "modules": [
+  {
+   "num": "01",
+   "title": "System Initialise",
+   "tag": "Foundations",
+   "icon": "compass",
+   "summary": "What Hijama is, where it comes from, the three levels of cupping and why The Cupping Academy trains at Level 3: wet cupping.",
+   "lessons": [
+    {
+     "title": "Welcome to your activation",
+     "minutes": 16,
+     "notes": "This is where your journey as a TCA practitioner begins. By the end of this protocol you will understand what Hijama is, where it comes from, why wet cupping is in a category of its own, and why it has been practised for five thousand years.\n\n- Work through lessons in order: each protocol builds on the one before.\n- Each module ends with a knowledge check. You need 70% to unlock the next module.\n- Keep a study journal of questions to raise with the academy.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1LvAHaQG62YpBuD1ImvK0i2rVICK-lrJV/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1GDpNKOfWyn6p40SR1YqEsLzu3SWro_e3/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1gQVwY39PDC7ASckCK8JdTdTiZWbaxPzP/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1GJ_nwcNg93_p816lYb3-w8905AU0NFEg/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/12DeFCkhRspHrkWBZdAgwro3h9Cfvh3_b/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/1s9bIOx-GL-L5YxKq6i0jF-b-VJx65ghh/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "What is Hijama? Redefining an ancient practice",
+     "minutes": 10,
+     "notes": "Most people picture circular marks on an athlete's back. That image is about ten percent of what this discipline can do.\n\n- Hijama comes from the Arabic root \"hajm\": to restore to original size. It carries a sense of returning the body to its optimal original state.\n- The earliest record of cupping is the Ebers Papyrus, around 1550 BCE.\n- Chinese medicine has documented cupping for three thousand years, and in Islamic tradition Hijama is referenced as prophetic medicine.\n- When something has been practised across every major civilisation for 5,000 years, it is not a trend. It is a technology that works.\n\nThe body has always known how to heal. Hijama gives it the pressure to complete the job. We are not adding anything to the body; we create the conditions for it to do what it was designed to do.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The three levels: dry, massage and wet cupping",
+     "minutes": 10,
+     "notes": "There are three levels to the Hijama system. Most practitioners never get past Level 1.\n\n- Level 1 · Dry cupping: a cup is placed, suction lifts the tissue and circulation improves for a while. Stagnant fluid is drawn up, then goes back. Nothing is removed.\n- Level 2 · Massage cupping: cups glide over oiled skin, directing blood flow to areas of chronic congestion and releasing fascia. The problem is moved, not extracted.\n- Level 3 · Wet cupping (Hijama): waste is drawn to the surface, an exit is opened and it is expelled permanently.\n\nThe Cupping Academy trains exclusively at Level 3, the only level that produces lasting systemic change.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Why wet cupping wins: the TCA position",
+     "minutes": 10,
+     "notes": "Conventional medicine manages symptoms; Hijama addresses causes. This is the operating philosophy behind every decision we make.\n\n- Healthy, oxygen-rich blood and oxidised cellular waste circulate at the same time: damaged cells, excess iron-binding proteins, inflammatory compounds and toxins the liver and kidneys have not yet cleared.\n- When this material builds up in joints, organs and fascia it creates the conditions for chronic inflammation, pain, fatigue and disease.\n- The body is constantly trying to clear it, but it lacks a direct exit at the site of the problem.\n\nWet cupping provides that exit.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "What Hijama treats: the full conditions map",
+     "minutes": 10,
+     "notes": "This list is not a claim you make. It is a responsibility you carry. A correctly executed protocol addresses:\n\n- Pain and musculoskeletal: back, neck and joint pain, migraines, arthritis, fibromyalgia, gout.\n- Cardiovascular and metabolic: hypertension, high cholesterol, poor circulation, diabetes.\n- Skin and immune: eczema, psoriasis, acne, shingles, allergies, inflammation.\n- Mental and neurological: anxiety, depression, chronic fatigue, facial paralysis.\n- Respiratory, digestive and hormonal conditions.\n\nThe client whose chronic condition has not resolved with conventional treatment may meet in you the first practitioner who works with the cause, not just the signal.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The word Hijama comes from an Arabic root meaning:",
+     "options": [
+      "To cut",
+      "To restore to original size",
+      "To heat",
+      "To cleanse with water"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where is the earliest recorded use of cupping found?",
+     "options": [
+      "The Ebers Papyrus",
+      "The Rosetta Stone",
+      "A Roman medical text",
+      "A 19th-century journal"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which level of cupping permanently removes cellular waste?",
+     "options": [
+      "Level 1 · Dry cupping",
+      "Level 2 · Massage cupping",
+      "Level 3 · Wet cupping (Hijama)",
+      "None of them"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "At which level does The Cupping Academy train?",
+     "options": [
+      "Level 1 only",
+      "Level 2 only",
+      "Levels 1 and 2",
+      "Level 3, exclusively"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "According to the TCA position, what does wet cupping give the body that it otherwise lacks?",
+     "options": [
+      "Extra nutrients",
+      "A direct exit for waste at the site of the problem",
+      "More blood cells",
+      "A higher temperature"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "num": "02",
+   "title": "Your Professional Arsenal",
+   "tag": "Equipment",
+   "icon": "cup",
+   "summary": "Every instrument in the TCA toolkit: the manual pump, the pistol-handle valve cup and magnetic device, glass, bamboo, silicone, rubber and screw-top cups, and the full pre-session equipment checklist.",
+   "lessons": [
+    {
+     "title": "A surgeon never picks up the wrong tool",
+     "minutes": 5,
+     "notes": "Every instrument has a specific function, and every function has a specific context. Knowing the difference before you touch a client is what separates a technician from a practitioner.\n\nIn this protocol you build your complete toolkit and learn where each tool belongs, and where it does not.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The manual pump: how TCA creates suction",
+     "minutes": 40,
+     "notes": "Fire has answered the question of suction for thousands of years. The Cupping Academy uses a manual handheld pump: one stroke at a time, full control at every stage.\n\nFour clinical advantages:\n- Incremental suction: build pressure stroke by stroke and stop at exactly the right level for this client and this body part.\n- Mid-session adjustment: increase or release pressure through the valve without removing the cup.\n- No fire required: no flame risk and no fixed suction on placement.\n- Instant valve release: the cup is off in under one second.\n\nPre-session pump check, every session:\n- 3-stroke seal test: the cup must hold suction for at least 60 seconds.\n- Nozzle inspection: clean, undamaged and a snug fit in the valve.\n- Alcohol wipe on the nozzle before each session.\n- If suction drops, the valve seal is worn. Replace the cup before the session.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1nqE54nHPEXjRMKPsBWbj6fHT0LVOeIRG/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1_5SP9KsUgcS1dAsiehpCM1J--9WwMXxl/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1bzyqZhx5PyItE-C07b6LzfildFiIlDf3/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1AeMlXsDPEBlqMjHrz5OMxgPgdZW60QyK/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1vWZOhj1_EnZpMz70ql2qwt4yCbqtofi0/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/11tb1tGQD3jOiFXK1obmUh6rTfyizNUY5/preview"
+      },
+      {
+       "title": "Part 7",
+       "url": "https://drive.google.com/file/d/1G8T_8u3pRbjmzs8meCvIGe-fjDh20l8a/preview"
+      },
+      {
+       "title": "Part 8",
+       "url": "https://drive.google.com/file/d/1Go4DzzOW8MQUwqiM4mBtO4NySvo5LhZT/preview"
+      },
+      {
+       "title": "Part 9",
+       "url": "https://drive.google.com/file/d/1_HjAji7Zmvu0zP6f3lf9xTTKjqzHLIhn/preview"
+      },
+      {
+       "title": "Part 10",
+       "url": "https://drive.google.com/file/d/1z4DXwuyqONj1ztUq9bg4qLphg5VajJ5L/preview"
+      },
+      {
+       "title": "Part 11",
+       "url": "https://drive.google.com/file/d/16CFeiJkpyBa4BbOzRJSGzNmvYkg-GYTj/preview"
+      },
+      {
+       "title": "Part 12",
+       "url": "https://drive.google.com/file/d/1truvzawh1mdvjlXHMSf75GTg-mC0OliC/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The TCA system: pistol-handle valve cup and magnetic device",
+     "minutes": 10,
+     "notes": "The TCA pistol-handle valve cup is made from toughened clear plastic. That transparency is clinical, not aesthetic: you see the colour, flow rate and volume of the extraction in real time.\n\n- Valve on top connects cleanly to the manual pump.\n- Smooth, rounded rim seals fully without digging in.\n- Autoclavable: meets the clinical sterilisation standard required when blood is present.\n\nThe magnetic device turns one placement into two therapies: physical detoxification and activation of the bio-energy point beneath the cup.\n\nWhy it is our standard: portable, transparent, fully adjustable, magnetic therapy integrated, and cost-effective. Every technique from here on is built around this system.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Glass cups and bamboo cups: the traditionalists",
+     "minutes": 25,
+     "notes": "Glass cups use fire: a flame expels the air, the cup is placed and the skin domes as the air cools.\n\n- Advantages: transparent for real-time diagnostic visibility, smooth rounded rim, autoclavable.\n- Limitation: suction is fixed on placement. You cannot adjust it without removing the cup.\n\nBamboo cups are the oldest surviving apparatus and can be infused in herbal decoctions, but they are unsuitable for wet cupping:\n- Opaque: you cannot see the extraction.\n- The rim can be sharp under suction.\n- Porous: blood penetrates the bamboo and cannot be sterilised.\n\nBamboo cups are never used for wet cupping. No exceptions.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1mO_BdGI4b_ISoU0yuwez4fanqJ1DO81_/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1HfmdE_tQmg7AR6vDqRvVBJBFSnVPLkQq/preview"
+      },
+      {
+       "title": "Part 2a",
+       "url": "https://drive.google.com/file/d/17-aV0j-pbDoPhzaXjJb6Ss76HSqQU8NX/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1SXIyHBfJZa1e0W9OMw8aYtJjNm7AVuQs/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1xm230MZUMZ5BrdH3Bvr0km6ubzSPVtLz/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1a8QgKkp9gIBKhyA4SDEOT1u0ulW6cXke/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/1aXh0-fQv1uNwbgQd3upTP9-qwOimTUK9/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Silicone, rubber and screw-top cups: the flexible options",
+     "minutes": 20,
+     "notes": "Silicone and rubber cups look alike but behave very differently in professional practice.\n\n- Silicone: heat resistant, pliable and autoclavable. Professional grade, and the first choice for children and clients with sensitive skin.\n- Rubber: cannot withstand heat sterilisation. Personal use only.\n- Screw-top cups: mechanical control, but sterilisation limits restrict them to dry cupping.\n\nThe rule: always choose silicone over rubber for any professional practice.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1P3MSYdb5EWrdzYS7PYO4DVpNQXcgknT6/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1uO12o4Z3WN2q_D0_3jS3GMUdgDxgzrK7/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1p_o4gaF3aM4nGX1qcgSWYtQIdJChEawa/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1um0NUaIRkV8wMYJJ1hGZAG46IqRuJT3O/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1x9jgFqe4oYiSLHZ7mOHSRQhprtcrjEpA/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Star lesson: the TCA equipment checklist",
+     "minutes": 35,
+     "notes": "A pilot does not take off without a pre-flight checklist. A TCA practitioner does not begin a session without running the complete pre-session equipment checklist.\n\nThis is not bureaucracy. It is the difference between a session that flows with complete confidence and one where you realise mid-protocol that something critical is missing.\n\nDownload the TCA Equipment Checklist and work through it with the videos in this lesson.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1SPT1lQJzGQfe7Ss-z53H2EAOZZ8NwvyB/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1T9Ovm5W5aOVTFi7DeDMy1-4ZO7zr6rTJ/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1AU2L_zzeCibaG54Q45y2zh-EWD_kLcwp/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1uZ0CEfuvCeLb5UrSPXL1z7rRzUIswxY4/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1l09JYqITDbIdEXPDMmLFvtRE5sx7HGgF/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/1fir_4UeNTgjOZwF8QVKf1jFxP4_uxED7/preview"
+      },
+      {
+       "title": "Part 6a",
+       "url": "https://drive.google.com/file/d/12YKJkOxVMTlSIOHhOd8KO-KQnhwO3TRl/preview"
+      },
+      {
+       "title": "Part 7",
+       "url": "https://drive.google.com/file/d/1fX77JHAQ4a2KARsS460IZz03ONaS7gby/preview"
+      },
+      {
+       "title": "Part 8",
+       "url": "https://drive.google.com/file/d/1Un0BVdewYZY095IXmZVwGJeTVkpGKTVw/preview"
+      }
+     ],
+     "resources": [
+      {
+       "title": "TCA Equipment Checklist (PDF)",
+       "url": "https://drive.google.com/file/d/1IFNoYAG7PsN4MFWhvhoQBcgOf1ytxS9U/view"
+      }
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the main advantage of the manual pump over fire cupping?",
+     "options": [
+      "It is louder",
+      "Incremental, adjustable suction with instant release",
+      "It needs electricity",
+      "It heats the skin"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the 3-stroke seal test, how long must the cup hold suction?",
+     "options": [
+      "5 seconds",
+      "15 seconds",
+      "At least 60 seconds",
+      "10 minutes"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why is the TCA cup made from clear plastic?",
+     "options": [
+      "It is cheaper",
+      "So you can see the extraction in real time",
+      "It looks modern",
+      "It is lighter"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why are bamboo cups never used for wet cupping?",
+     "options": [
+      "They are too heavy",
+      "They are porous, opaque and cannot be sterilised",
+      "They are too expensive",
+      "They need a pump"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which flexible cup is approved for professional clinical use?",
+     "options": [
+      "Rubber",
+      "Silicone",
+      "Both",
+      "Neither"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "num": "03",
+   "title": "Protocol Integrity",
+   "tag": "Safety",
+   "icon": "shield",
+   "summary": "Zero-compromise standards: the pre-session assessment, contraindications, anatomical no-go zones, PPE and infection control, and protecting your own body for the long game.",
+   "lessons": [
+    {
+     "title": "Module intro: what protocol integrity actually means",
+     "minutes": 12,
+     "notes": "This is the module that earns your clients' trust before you place a single cup.\n\nAnyone can place a cup. Not everyone should. Protocol integrity is knowing the difference: the operating philosophy behind every clinical decision you make, before you meet a client and before you book a session.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/121qRoRXPkYls-2FHkgzDFGh8YlUMt-4z/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1arTfsDLtxbVHiPijoNcDQ7sSQJwXqWGm/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The pre-session assessment: reading your client",
+     "minutes": 30,
+     "notes": "The session begins the moment a client walks through your door.\n\nNo consent form, no session, no exceptions. Written informed consent comes before anything else.\n\nMedical history, every session:\n- Blood pressure and pulse.\n- Current medications, especially blood thinners and anticoagulants.\n- Blood donation in the last 7 days means no wet cupping today.\n- Conditions: diabetes, pacemaker, heart or kidney conditions, bleeding disorders.\n- Pregnancy and blood phobias: always asked, always recorded.\n\nPhysical observation: fatigue, dehydration (offer water and reassess), hunger (raises vasovagal risk), and the skin in the treatment area.\n\nAdverse reaction protocol (pallor, nausea, dizziness, sweating, vomiting):\n- Step 1: stop immediately and remove all cups.\n- Step 2: lay the client flat and do not leave them.\n- Step 3: offer a glucose drink or water and speak calmly.\n- Step 4: monitor until stable, do not continue, document and follow up the next day.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1BK-X88VCaDxpaS0vj5P-s05ZbfJYvZbE/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/15OxupDT10SM9tuN3hSenvx0e7TtsnZ7d/preview"
+      },
+      {
+       "title": "Part 2a",
+       "url": "https://drive.google.com/file/d/1NgsxcQqhAycBm06Jzf4MyTh7pl5-wnnU/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1E1qfCMdIRrLH3Hnx7ZPecJQuMoBXzxmI/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1T7sr2w6m9MSmZHwBHnwRsN2Yqqj_0qIn/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1Qm3v0FqzvVlNiPSyrzW8BX3Utr4j1SG-/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/1tKknpVOgCVbZTUxXDipCzBI6MXbAvymz/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Contraindications: when not to proceed",
+     "minutes": 15,
+     "notes": "The most important skill in clinical practice is knowing when not to proceed.\n\nCategory 1 · General:\n- Very weak or frail clients: avoid unless medically necessary.\n- Dehydrated: do not proceed until hydrated.\n- Immediately after a bath: allow recovery time.\n- Blood donors: wait at least 7 days.\n- Panic or acute distress: wait until the client is calm.\n\nCategory 2 · Medical:\n- Pregnancy: wet cupping entirely contraindicated.\n- Blood thinners and anticoagulants: wet cupping contraindicated.\n- Haemophilia and bleeding disorders: absolutely contraindicated.\n- Pacemaker: the magnetic device is contraindicated.\n- Dialysis or valve transplant: medical clearance required.\n- Diabetes: light incisions only, monitor closely. Anaemia: assess fitness first.\n\nCategory 3 · Skin and situational:\n- Open wounds, infections or ulcers in the area; never cup directly over varicose veins.\n- Under the influence of alcohol: do not proceed.\n- Under 6 years: no wet cupping. Under 2 years: no cupping of any kind.\n- Over 60 years: no wet cupping.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Anatomical no-go zones",
+     "minutes": 15,
+     "notes": "These must be memorised as anatomy, not as a list.\n\nArterial no-go zones for wet cupping:\n- Wrist: radial artery.\n- Armpit: axillary artery.\n- Behind the ankle: posterior tibial artery.\n- Lower abdomen: external iliac artery.\n- Neck: carotid artery. Never, no exceptions.\n\nEmpirically unsuitable areas:\n- Abdominal region (gastrointestinal structures).\n- Sacral region (neural proximity) without advanced training.\n- Female breast: extreme medical necessity only, with full justification and consent.\n- Active ulcers or oedema.\n- Directly over varicose veins: risk of rupture.",
+     "videos": [
+      {
+       "title": "Narrated slide presentation",
+       "url": "https://drive.google.com/file/d/1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "PPE, practitioner hazards and infection control",
+     "minutes": 40,
+     "notes": "You are working with blood. Make that certainty, not possibility, your starting point for every session.\n\nPPE stack, every wet cupping session:\n- Disposable latex gloves, on before any client contact and changed between clients.\n- Disposable plastic apron.\n- Protective mask.\n- Clear safety glasses.\n\nInfection control:\n- 30-second clinical handwash with soap and water before and after every session.\n- Reusable cups soaked in disinfectant between clients.\n- Blades sealed until the moment of incision, then straight into a sharps container.\n- All blood-contacted items into a sealed biohazard bag, never general waste.\n- Treatment surface disinfected and re-covered between clients.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1HGaJ2xKw52cwKagOnChmHyaNZXhWH1H6/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1O4TberKaO-03_ENReO4pBkEmAMPxAx4_/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1d3ZMtbj3d6h0V5G7RSVHbwA0Qh0TX0Gq/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1R1BlUIui3x2ys8_UTg6cFCSJGRTYzNoq/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1XsJbUPu5ETOtoF0d44Rd4DEvDi_tgOj4/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/18Pz3Ths-R392u7Q7F_HX3ftOyIXSxgg6/preview"
+      },
+      {
+       "title": "Part 7",
+       "url": "https://drive.google.com/file/d/1pKCR61ZVdJ7VkQiUVaQHPh3vA3-G6kiy/preview"
+      },
+      {
+       "title": "Part 8",
+       "url": "https://drive.google.com/file/d/1zhfJxM6znOO9pLX3Lk_TqaByGZ9nbTO2/preview"
+      },
+      {
+       "title": "Part 9",
+       "url": "https://drive.google.com/file/d/1t2hH_ZD7ax3X_cAByQqHDU-BOlWkTnUH/preview"
+      },
+      {
+       "title": "Part 10",
+       "url": "https://drive.google.com/file/d/1KPdhS-C0a1VFLwOwnvs1RttKZiIfmwWO/preview"
+      },
+      {
+       "title": "Part 11",
+       "url": "https://drive.google.com/file/d/1dow0jfLieuAW8Ul75AeoO-Q5g0u3GYnm/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Protecting your own body: the long game",
+     "minutes": 25,
+     "notes": "Cupping practice is physically demanding. What you do now decides whether you are still practising well in ten years.\n\n- Warm up your wrists and hands for 2 minutes before every session.\n- Alternate the hand you pump with during long sessions.\n- Use an adjustable-height bed to reduce wrist and back strain.\n- Schedule breaks: never run five sessions back to back.\n- Warning signs: numbness or tingling, reduced grip, morning stiffness or lingering pain. Seek assessment early.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1bdZa4wnvBm_AFOiyDMEtha3fJ5TdhXCW/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1IARhMNsOBSSVto8u0SdJE_2RviD9K09i/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1bvzUWjblrAOfo69Md05I9DzqtafnF83p/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1JudxynffISEGPp15d3EFEm2mtRmUX-1Z/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1wEtEw7BV6T8WiRc_Wi__c8XLm0mAPYjT/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/1dC51DRDeP38Y7tLwURyx9BI3w4kmztke/preview"
+      }
+     ],
+     "resources": []
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What must happen before any clinical information is collected?",
+     "options": [
+      "Place a test cup",
+      "Written informed consent",
+      "Take a photo",
+      "Payment"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A client donated blood 3 days ago. What do you do?",
+     "options": [
+      "Proceed with wet cupping",
+      "Postpone wet cupping (minimum 7 days)",
+      "Use more cups",
+      "Use fire cups instead"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which is an absolute no-go zone for wet cupping?",
+     "options": [
+      "Upper back",
+      "Shoulders",
+      "The neck over the carotid artery",
+      "Thighs"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "A client becomes pale, dizzy and nauseous. What is the first step?",
+     "options": [
+      "Add another cup",
+      "Stop immediately and remove all cups",
+      "Ask them to sit up",
+      "Finish the session quickly"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where do used blades go?",
+     "options": [
+      "General waste",
+      "A sharps container, immediately",
+      "On the treatment surface",
+      "Back in the packet"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "num": "04",
+   "title": "Inside the OS",
+   "tag": "Science",
+   "icon": "flask",
+   "summary": "The science of your body's reboot: blood chemistry, the three-step wet cupping mechanism, selective filtration, homeostasis and how to approach healthy and ill clients.",
+   "lessons": [
+    {
+     "title": "Module intro: why the science changes everything",
+     "minutes": 15,
+     "notes": "When you understand what is happening under the cup, everything changes: how you practise, how you explain the treatment to clients, and how you read the bleed.\n\nThis is the most intellectually rich protocol in the programme.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1NN-V5M_LhjauKyUnlgWLf20R4eWL-pvQ/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/18ll1Z_UOrw4QGtovRBWA-P53-Q3-_atE/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/14U-qzpWSB1vgCgrTcURg6_5bS_fgs16P/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Blood chemistry and disease: reading the internal diagnostics",
+     "minutes": 12,
+     "notes": "Most chronic conditions share a signature: pathological substances build up in the blood and interstitial fluid faster than the body can clear them.\n\nFour key types:\n- Excess serum iron and ferritin.\n- Uric acid, which crystallises in joints and causes gout.\n- Inflammatory by-products, which perpetuate tissue damage.\n- Toxins and metabolic waste.\n\nHow wet cupping helps: direct removal from the local site, improved blood chemistry as fresh blood reaches congested tissue, and relief of the symptoms that follow. Not supplementation: elimination.",
+     "videos": [
+      {
+       "title": "Protocol 04 narrated presentation",
+       "url": "https://drive.google.com/file/d/1mFNt9oo20_F8WAYLsjxaPejpg83aTmYT/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The activation phase · Step 1: suction and skin doming",
+     "minutes": 35,
+     "notes": "Step 1 begins the moment you press the pump. The pressure difference lifts the skin into the cup: the skin dome.\n\nThree simultaneous effects:\n- Local blood flow is stimulated.\n- A local vacuum starts capillary filtration.\n- Connective tissue is stretched, releasing fascial adhesions.\n\nSelective filtration is size-dependent: small pathological particles (nanometres) pass through the capillary walls into the dome, while large healthy red blood cells (microns) stay inside the vessels.\n\nSmall particles out. Large healthy cells stay in. The body does the separation; we create the conditions.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1SlPAWxog_7PkSBoP172IkyRFQzbMO2Sl/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1wxk8AUMtJkvachoIdn538h4L6_2qs0Re/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1V7r1_RI_ijA9E-JPTqBd_la4-y42vxZZ/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1DxsYqxx0jSbVowA8VhC6RE_-u0KxQqAw/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1FfdM5-uYt-mFKS-8p5oyuHobj93yNCOI/preview"
+      },
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/1THychzAlYOJYYlglgrvM7III1DJeo3UB/preview"
+      },
+      {
+       "title": "Part 7",
+       "url": "https://drive.google.com/file/d/1ZhfHsSqP-SkutRblWieYw7XzH-pKN1WN/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The precision incision · Step 2: scarification",
+     "minutes": 12,
+     "notes": "After Step 1 the waste sits under the epidermis. Step 2 opens that last barrier.\n\n- Length: 1 to 2 mm.\n- Depth: 0.1 mm, superficial epidermis only (about a tenth of a hair's thickness).\n- Placed on the uplifted dome, where the fluid is already concentrated.\n\nFour functions: opens the skin barrier, enables the second suction, enhances filtration and creates a controlled minor bleed.\n\nDark, thick extraction that coagulates quickly is cellular waste leaving the body, not healthy blood.",
+     "videos": [
+      {
+       "title": "Protocol 04 narrated presentation",
+       "url": "https://drive.google.com/file/d/1mFNt9oo20_F8WAYLsjxaPejpg83aTmYT/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The purge · Step 3: second suction and excretory function",
+     "minutes": 12,
+     "notes": "The cup is replaced and suction reapplied. For the first time the body has both the pressure and the pathway to expel what it has been trying to clear.\n\nThree mechanisms: fluid and pathogen excretion, a second wave of capillary filtration, and removal of the stagnant cells released by scarification.\n\nRead the cup: darker, thicker extraction with fast coagulation signals greater congestion. You are reading a diagnostic report in real time.",
+     "videos": [
+      {
+       "title": "Protocol 04 narrated presentation",
+       "url": "https://drive.google.com/file/d/1mFNt9oo20_F8WAYLsjxaPejpg83aTmYT/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "System restore: post-cupping signs and homeostasis",
+     "minutes": 12,
+     "notes": "The post-cupping sign is not a bruise. It comes from local capillary dilation, not ruptured vessels, and fades within a few days. A darker mark means more local congestion.\n\nAfter the session the body forms fresh interstitial fluid: plasma filters out at the arterial end and waste is reabsorbed at the venous end.\n\nThree outcomes: improved blood chemistry, better nutrient and oxygen delivery, and restored systemic balance. The body was not supplemented. It was cleared, and then it healed itself.",
+     "videos": [
+      {
+       "title": "Protocol 04 narrated presentation",
+       "url": "https://drive.google.com/file/d/1mFNt9oo20_F8WAYLsjxaPejpg83aTmYT/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Cupping the healthy vs the ill patient",
+     "minutes": 12,
+     "notes": "Healthy client (preventive protocol):\n- Between the shoulder blades (around T6 to T9): the primary detox zone.\n- Occipital area of the neck.\n- Midline of the head.\n- Anterior foot point between the 2nd and 3rd metatarsals.\n\nIll client (targeted protocol):\n- Accurate diagnosis first: symptoms, excesses and deficiencies.\n- Precise point selection for that condition.\n- Controlled extraction volume, monitored throughout.\n- Herbal integration where appropriate.",
+     "videos": [
+      {
+       "title": "Protocol 04 narrated presentation",
+       "url": "https://drive.google.com/file/d/1mFNt9oo20_F8WAYLsjxaPejpg83aTmYT/preview"
+      }
+     ],
+     "resources": []
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What happens to healthy red blood cells during selective filtration?",
+     "options": [
+      "They are drawn out first",
+      "They stay inside the vessels because they are too large to pass",
+      "They are destroyed",
+      "They change colour"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How deep is a TCA scarification incision?",
+     "options": [
+      "0.1 mm",
+      "1 cm",
+      "5 mm",
+      "2 cm"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is Step 3 of the wet cupping mechanism?",
+     "options": [
+      "Scarification",
+      "The purge: second suction",
+      "Skin doming",
+      "Massage"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The post-cupping sign is:",
+     "options": [
+      "A bruise from ruptured vessels",
+      "Capillary dilation that fades in a few days",
+      "A burn",
+      "Permanent"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the primary wellness zone for a healthy client?",
+     "options": [
+      "The front of the neck",
+      "Between the shoulder blades",
+      "The wrist",
+      "Behind the ankle"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "num": "05",
+   "title": "The Ancient Grid",
+   "tag": "Meridians",
+   "icon": "leaf",
+   "summary": "5,000 years of performance intelligence: Chinese medicine philosophy, the Five Elements, the meridian system and point selection, mapped onto the body.",
+   "lessons": [
+    {
+     "title": "The Ancient Grid · Part 1",
+     "minutes": 12,
+     "notes": "Watch part 1 of The Ancient Grid. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1iQf8v2EMUkLUf0hj8yHOiVVliFYDUeV1/preview"
+      }
+     ],
+     "resources": [
+      {
+       "title": "Chinese Medicine & Meridian System (PDF)",
+       "url": "https://drive.google.com/file/d/1iaBS4ZiFkldKvhCQhjeLVo7Z1UG2ear1/view"
+      }
+     ]
+    },
+    {
+     "title": "The Ancient Grid · Part 2",
+     "minutes": 12,
+     "notes": "Watch part 2 of The Ancient Grid. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1bqNmnnxW2ckLSQWNgOFFPmozeuqZrXDt/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The Ancient Grid · Part 3",
+     "minutes": 12,
+     "notes": "Watch part 3 of The Ancient Grid. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1T9B3vwHgWT7GVxu7LWKBxBh-MhhWWj2l/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The Ancient Grid · Part 4",
+     "minutes": 12,
+     "notes": "Watch part 4 of The Ancient Grid. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1dKSPQJkaopGTJZwhOfQVe5cSeeY-Is2J/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The Ancient Grid · Part 5",
+     "minutes": 12,
+     "notes": "Watch part 5 of The Ancient Grid. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1wBlhbWD2_cL-s6PyOuuu5EKixLRH8CQD/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "The Ancient Grid · Part 6",
+     "minutes": 12,
+     "notes": "Watch part 6 of The Ancient Grid. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 6",
+       "url": "https://drive.google.com/file/d/1QKwAzFXlNgcW02fsmX9MgOiXrHGOhcbt/preview"
+      }
+     ],
+     "resources": []
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which of these is one of the Five Elements in TCM?",
+     "options": [
+      "Air",
+      "Metal",
+      "Light",
+      "Stone"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In TCM, meridians are described as:",
+     "options": [
+      "Bones",
+      "Pathways",
+      "Muscles",
+      "Organs"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When selecting points, a responsible practitioner combines tradition with:",
+     "options": [
+      "Guesswork",
+      "Anatomy and safety knowledge",
+      "Client's star sign",
+      "Nothing else"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "num": "06",
+   "title": "Hardware Architecture",
+   "tag": "Anatomy",
+   "icon": "body",
+   "summary": "The body's hardware: levels of organisation, key body systems, the musculoskeletal and circulatory systems, and the safety landmarks every practitioner must know.",
+   "lessons": [
+    {
+     "title": "Hardware Architecture · Part 1",
+     "minutes": 30,
+     "notes": "Watch part 1 of Hardware Architecture. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1CMVxYV-vijPFYsDDEkV-FNCsOXC3SSBH/preview"
+      },
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1usxPpkkhvHipPsWpTl3E4iRQZwbEiiKv/preview"
+      },
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1oif6StSQdVNZxkHnyGB8SRuBPovekzO2/preview"
+      },
+      {
+       "title": "Part 4",
+       "url": "https://drive.google.com/file/d/1Aoew-lLN_LAYNkn2Tw45KnBB_8cULBfR/preview"
+      },
+      {
+       "title": "Part 5",
+       "url": "https://drive.google.com/file/d/1jdl7CgACOk_kQQErV7hkC6kG1PAjcTH2/preview"
+      }
+     ],
+     "resources": [
+      {
+       "title": "Anatomy for Cupping Practitioners (PDF)",
+       "url": "https://drive.google.com/file/d/1P1a8ZPURyZJ4huM0OWSyyoVEhK2hdRbx/view"
+      }
+     ]
+    },
+    {
+     "title": "Hardware Architecture · Part 2",
+     "minutes": 15,
+     "notes": "Watch part 2 of Hardware Architecture. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Video",
+       "url": "https://drive.google.com/file/d/1aoNdalq7TPhMjwOlpIeL1hB8lSTpRGs4/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Hardware Architecture · Part 3",
+     "minutes": 15,
+     "notes": "Watch part 3 of Hardware Architecture. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Video",
+       "url": "https://drive.google.com/file/d/1xepxaXDw0TUwGW2RkjBFJgZY0F8ktZA6/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Hardware Architecture · Part 4",
+     "minutes": 15,
+     "notes": "Watch part 4 of Hardware Architecture. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Video",
+       "url": "https://drive.google.com/file/d/1SjKC_pu4WKdrny62dyo_3DjkBgGoA_14/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Hardware Architecture · Part 5",
+     "minutes": 15,
+     "notes": "Watch part 5 of Hardware Architecture. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Video",
+       "url": "https://drive.google.com/file/d/1CqFK9_UJfKPNgGwq4znJHIBSrO-PornL/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Hardware Architecture · Part 6",
+     "minutes": 15,
+     "notes": "Watch part 6 of Hardware Architecture. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Video",
+       "url": "https://drive.google.com/file/d/16RrxZ1VeN5Mk-1RNwAuIBjiNIao5ocf7/preview"
+      }
+     ],
+     "resources": []
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Which system includes the skin?",
+     "options": [
+      "Integumentary",
+      "Skeletal",
+      "Endocrine",
+      "Digestive"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which area should be avoided when cupping?",
+     "options": [
+      "Upper back muscles",
+      "Front of the neck over major vessels",
+      "Shoulders",
+      "Thighs (without contraindications)"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Cupping over varicose veins is:",
+     "options": [
+      "Recommended",
+      "To be avoided",
+      "Required",
+      "Only done with fire"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "num": "07",
+   "title": "Cupping Points & Procedures",
+   "tag": "Procedures",
+   "icon": "target",
+   "summary": "The live TCA session from start to finish: session overview, equipment set-up, PPE, neck harmony and closing the session.",
+   "lessons": [
+    {
+     "title": "Session overview",
+     "minutes": 15,
+     "notes": "Watch part 1 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Session overview",
+       "url": "https://drive.google.com/file/d/10fQdKDpvV90uuQuHVz5LmCBjde5g6E6M/preview"
+      },
+      {
+       "title": "Module 7 slides",
+       "url": "https://drive.google.com/file/d/1NOSfXS1Rvm5LDjgHLOhGs_Kkr6v-UlZD/preview"
+      }
+     ],
+     "resources": [
+      {
+       "title": "Cupping Points & Procedures (PDF)",
+       "url": "https://drive.google.com/file/d/1PwrfjMrvsPHN5XjV2_MBbP2dB_MEL1-5/view"
+      }
+     ]
+    },
+    {
+     "title": "Equipment set-up",
+     "minutes": 6,
+     "notes": "Watch part 2 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Equipment set-up",
+       "url": "https://drive.google.com/file/d/1Zi_7VZ1fGWBg0rHPGnFfik2b-CBnTh7q/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Neck harmony",
+     "minutes": 10,
+     "notes": "Watch part 3 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Neck harmony",
+       "url": "https://drive.google.com/file/d/1mZexBypDU9WcVEf-A4aOq_y_9FgJ1l7h/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "PPE on",
+     "minutes": 8,
+     "notes": "Watch part 4 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "PPE on",
+       "url": "https://drive.google.com/file/d/1gaRfFKJKujXugiLiU48pFLgHwxM5Nnmb/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "Closing the session",
+     "minutes": 12,
+     "notes": "Watch part 5 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Close",
+       "url": "https://drive.google.com/file/d/1aBtVgWnfRTW_ogxvv1f-8_vJBnMbKhGO/preview"
+      }
+     ],
+     "resources": []
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What is the first step of the academy procedure?",
+     "options": [
+      "Apply cups",
+      "Assess the client",
+      "Remove cups",
+      "Record notes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Facial cupping should use:",
+     "options": [
+      "Strong static suction",
+      "Light, moving suction",
+      "Wet cupping",
+      "Fire cups"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which is good aftercare advice?",
+     "options": [
+      "Hydrate and rest",
+      "Run a marathon straight away",
+      "Scratch the area",
+      "Ignore any problems"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "num": "08",
+   "title": "New Patient Checklist",
+   "tag": "Client Care",
+   "icon": "clipboard",
+   "summary": "How to use the academy's new-patient checklist to deliver safe, consistent, professional sessions.",
+   "lessons": [
+    {
+     "title": "New patient checklist · Part 1",
+     "minutes": 10,
+     "notes": "Watch part 1 of the New Patient Checklist module. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 1",
+       "url": "https://drive.google.com/file/d/1uv-d8Uw0HzAh0uA_MDzbZy-apDCnIHzp/preview"
+      }
+     ],
+     "resources": [
+      {
+       "title": "TCA Equipment Checklist (PDF)",
+       "url": "https://drive.google.com/file/d/1IFNoYAG7PsN4MFWhvhoQBcgOf1ytxS9U/view"
+      }
+     ]
+    },
+    {
+     "title": "New patient checklist · Part 2",
+     "minutes": 8,
+     "notes": "Watch part 2 of the New Patient Checklist module. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 2",
+       "url": "https://drive.google.com/file/d/1y4GfsKZ53MQT6da5tOJruTZYvLFWHGCI/preview"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "title": "New patient checklist · Part 3",
+     "minutes": 15,
+     "notes": "Watch part 3 of the New Patient Checklist module. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+     "videos": [
+      {
+       "title": "Part 3",
+       "url": "https://drive.google.com/file/d/1p29wAPavMXf__LpZDFnB1m8V0jBj7aBv/preview"
+      }
+     ],
+     "resources": []
+    }
+   ],
+   "quiz": [
+    {
+     "q": "The new-patient checklist should be used:",
+     "options": [
+      "Only if the client asks",
+      "With every new client",
+      "Once a year",
+      "Never"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which item belongs on a new-patient checklist?",
+     "options": [
+      "Client's favourite colour",
+      "Health history and contraindication screening",
+      "Social media handles",
+      "None of these"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}

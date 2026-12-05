@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "cupping-practitioner-programme",
+    "name": "Cupping Therapy Practitioner Programme",
+    "category": "Courses",
+    "price": 6000,
+    "type": "course",
+    "badge": "Flagship",
+    "image": "/images/products/programme.webp",
+    "short": "The complete eight-module academy programme with videos, notes, knowledge checks, progress tracking and results.",
+    "description": "Our complete academy journey. Eight structured modules take you from the history and principles of cupping through equipment, safety, mechanism, traditional theory, anatomy, point selection, procedures and client care. Learn online at your own pace in the student portal, with every module unlocking as you progress.",
+    "features": [
+      "8 modules, 40+ lessons",
+      "Video lessons and downloadable notes",
+      "Knowledge check after every module",
+      "Progress tracking and email nudges",
+      "Record of completion"
+    ],
+    "digital": true
+  },
+  {
+    "slug": "udemy-foundation-course",
+    "name": "Foundation Course: The Science of Wet Cupping",
+    "category": "Courses",
+    "price": null,
+    "type": "external",
+    "url": "https://www.udemy.com/course/thecuppingacademy-foundation-course-the-science-of-wet-cupping/",
+    "badge": "On Udemy",
+    "image": "/images/products/udemy.webp",
+    "short": "Start smaller with our bite-sized foundation course on Udemy. Pricing and checkout are handled by Udemy.",
+    "description": "A focused, topic-led introduction to the science of wet cupping, available on Udemy. Ideal if you want to learn one topic at a time before committing to the full programme.",
+    "features": [
+      "Self-paced on Udemy",
+      "Lifetime access on Udemy",
+      "Learn on any device"
+    ],
+    "digital": true
+  }
+]
