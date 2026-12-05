@@ -13,7 +13,15 @@ function course_by_slug(string $slug): ?array
 
 function enrolment_for(int $userId, int $courseId): ?array
 {
-    return row('SELECT e.*, o.number AS order_number FROM enrolments e LEFT JOIN orders o ON o.id = e.order_id WHERE e.user_id = ? AND e.course_id = ? ORDER BY e.id DESC LIMIT 1', [$userId, $courseId]);
+    $sql = 'SELECT e.*, o.number AS order_number FROM enrolments e LEFT JOIN orders o ON o.id = e.order_id WHERE e.user_id = ? AND e.course_id = ? ORDER BY e.id DESC LIMIT 1';
+    $e = row($sql, [$userId, $courseId]);
+    // Preview accounts get an active enrolment automatically (no payment needed).
+    if ((!$e || $e['status'] !== 'active') && unlock_all_user($userId)) {
+        if ($e) q('UPDATE enrolments SET status = "active", activated_at = COALESCE(activated_at, ?) WHERE id = ?', [now(), $e['id']]);
+        else insert('enrolments', ['user_id' => $userId, 'course_id' => $courseId, 'order_id' => null, 'status' => 'active', 'created_at' => now(), 'activated_at' => now()]);
+        $e = row($sql, [$userId, $courseId]);
+    }
+    return $e;
 }
 
 function has_access(?array $enr): bool
