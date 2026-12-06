@@ -8,13 +8,14 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 4) return;
+    if ($rev >= 5) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
         if ($rev < 2) { migrate_curriculum_v2(); $rev = 2; }
         if ($rev < 3) { migrate_curriculum_v3(); $rev = 3; }
         if ($rev < 4) { migrate_curriculum_v4(); $rev = 4; }
+        if ($rev < 5) { migrate_curriculum_v5(); $rev = 5; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -88,4 +89,37 @@ function migrate_curriculum_v4(): void
     }
     $note = 'Please note: excuse the error in the videos for this module. The video says "Protocol 2", but this is Protocol 1.' . "\n\n";
     q('UPDATE lessons SET notes = SUBSTRING(notes, ?) WHERE notes LIKE ?', [mb_strlen($note) + 1, 'Please note: excuse the error in the videos%']);
+}
+
+/** New 10-question knowledge checks for Modules 2 and 3, and the Protocol Integrity manual. */
+function migrate_curriculum_v5(): void
+{
+    sync_module_content(['Your Professional Arsenal', 'Protocol Integrity']);
+}
+
+/** Replaces the named modules' quizzes and adds any missing first-lesson downloads from curriculum.json. */
+function sync_module_content(array $titles): void
+{
+    $cur = json_decode((string)file_get_contents(__DIR__ . '/../install/curriculum.json'), true);
+    foreach ($cur['modules'] as $m) {
+        if (!in_array($m['title'], $titles, true)) continue;
+        $mid = (int)val('SELECT id FROM modules WHERE title = ? ORDER BY id LIMIT 1', [$m['title']]);
+        if (!$mid) continue;
+        db()->beginTransaction();
+        try {
+            q('DELETE FROM quiz_questions WHERE module_id = ?', [$mid]);
+            foreach ($m['quiz'] as $qi => $qq) insert('quiz_questions', ['module_id' => $mid, 'sort' => $qi, 'question' => $qq['q'], 'options' => json_encode($qq['options'], JSON_UNESCAPED_UNICODE), 'answer' => $qq['answer']]);
+            $first = (int)val('SELECT id FROM lessons WHERE module_id = ? ORDER BY sort, id LIMIT 1', [$mid]);
+            foreach ($m['lessons'][0]['resources'] ?? [] as $r) {
+                if ($first && str_starts_with($r['url'], '/') && !val('SELECT COUNT(*) FROM lesson_resources WHERE lesson_id = ? AND url = ?', [$first, $r['url']])) {
+                    q('UPDATE lesson_resources SET sort = sort + 1 WHERE lesson_id = ?', [$first]);
+                    insert('lesson_resources', ['lesson_id' => $first, 'title' => $r['title'], 'url' => $r['url'], 'sort' => 0]);
+                }
+            }
+            db()->commit();
+        } catch (Throwable $e) {
+            db()->rollBack();
+            throw $e;
+        }
+    }
 }

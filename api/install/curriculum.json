@@ -357,54 +357,104 @@
       ],
       "quiz": [
         {
-          "q": "What is the main advantage of the manual pump over fire cupping?",
+          "q": "Why are bamboo cups generally not preferred for wet cupping?",
           "options": [
-            "It is louder",
-            "Incremental, adjustable suction with instant release",
-            "It needs electricity",
-            "It heats the skin"
+            "They are too heavy to use",
+            "They are opaque and their porous material is hard to sterilise",
+            "They need electricity to work",
+            "They cannot create any suction"
           ],
           "answer": 1
         },
         {
-          "q": "In the 3-stroke seal test, how long must the cup hold suction?",
+          "q": "Which apparatus is the preferred choice of TCA practitioners?",
           "options": [
-            "5 seconds",
-            "15 seconds",
-            "At least 60 seconds",
-            "10 minutes"
+            "An electric cupping machine",
+            "Bamboo cups",
+            "Pistol-handle valve cups with a pump",
+            "Rubber cups"
           ],
           "answer": 2
         },
         {
-          "q": "Why is the TCA cup made from clear plastic?",
+          "q": "What are the main limitations of electric cupping machines?",
           "options": [
-            "It is cheaper",
-            "So you can see the extraction in real time",
-            "It looks modern",
-            "It is lighter"
+            "They are expensive, bulky and depend on electricity",
+            "Their suction cannot be adjusted",
+            "The cups are opaque",
+            "They cannot be used for dry cupping"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How do glass cups create suction?",
+          "options": [
+            "By turning a screw handle",
+            "With a manual pump through a valve",
+            "By squeezing the cup",
+            "A flame inside the cup expels the air"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "Why are glass cups suitable for wet cupping?",
+          "options": [
+            "They can be autoclaved and are transparent",
+            "They are the lightest cups available",
+            "They need no suction",
+            "They are infused with herbs"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Why are screw-top cups less ideal for wet cupping?",
+          "options": [
+            "Their suction cannot be adjusted",
+            "The piston mechanism and handle are hard to sterilise properly",
+            "They need fire to work",
+            "They are too small for the back"
           ],
           "answer": 1
         },
         {
-          "q": "Why are bamboo cups never used for wet cupping?",
+          "q": "In a professional setting, which flexible cup is preferred, and why?",
           "options": [
-            "They are too heavy",
-            "They are porous, opaque and cannot be sterilised",
-            "They are too expensive",
-            "They need a pump"
+            "Rubber, because it is softer",
+            "Neither, flexible cups are never used",
+            "Silicone, because it is heat resistant and can be boiled and sterilised",
+            "Both are equal"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What does TCA's magnetic device add when used with pistol-handle valve cups?",
+          "options": [
+            "It heats the cups electrically",
+            "It stimulates acupuncture points and promotes energy flow while staying portable",
+            "It removes the need for sterilisation",
+            "It replaces the blade in wet cupping"
           ],
           "answer": 1
         },
         {
-          "q": "Which flexible cup is approved for professional clinical use?",
+          "q": "Which two oils are applied to the skin before massage cupping?",
           "options": [
-            "Rubber",
-            "Silicone",
-            "Both",
-            "Neither"
+            "Tea tree oil and arnica oil",
+            "Olive oil and coconut oil",
+            "Lavender oil and peppermint oil",
+            "Castor oil and almond oil"
           ],
-          "answer": 1
+          "answer": 0
+        },
+        {
+          "q": "Why does wet cupping give more lasting benefits than dry cupping?",
+          "options": [
+            "It uses more cups",
+            "The cups stay on for longer",
+            "It always uses fire",
+            "Small amounts of blood are removed, not only drawn to the surface"
+          ],
+          "answer": 3
         }
       ]
     },
@@ -429,7 +479,12 @@
               "url": "https://drive.google.com/file/d/1arTfsDLtxbVHiPijoNcDQ7sSQJwXqWGm/preview"
             }
           ],
-          "resources": []
+          "resources": [
+            {
+              "title": "Protocol Integrity: module manual (PDF)",
+              "url": "/downloads/protocol-integrity.pdf"
+            }
+          ]
         },
         {
           "title": "The pre-session assessment: reading your client",
@@ -578,54 +633,104 @@
       ],
       "quiz": [
         {
-          "q": "What must happen before any clinical information is collected?",
+          "q": "Which position should you use for elderly, severely asthmatic or heart-condition patients?",
           "options": [
-            "Place a test cup",
-            "Written informed consent",
-            "Take a photo",
-            "Payment"
-          ],
-          "answer": 1
-        },
-        {
-          "q": "A client donated blood 3 days ago. What do you do?",
-          "options": [
-            "Proceed with wet cupping",
-            "Postpone wet cupping (minimum 7 days)",
-            "Use more cups",
-            "Use fire cups instead"
-          ],
-          "answer": 1
-        },
-        {
-          "q": "Which is an absolute no-go zone for wet cupping?",
-          "options": [
-            "Upper back",
-            "Shoulders",
-            "The neck over the carotid artery",
-            "Thighs"
+            "Prone (lying face down)",
+            "Supine (lying face up)",
+            "Upright sitting",
+            "Standing"
           ],
           "answer": 2
         },
         {
-          "q": "A client becomes pale, dizzy and nauseous. What is the first step?",
+          "q": "How long should a patient who has recently donated blood wait before cupping?",
           "options": [
-            "Add another cup",
-            "Stop immediately and remove all cups",
-            "Ask them to sit up",
-            "Finish the session quickly"
+            "24 hours",
+            "At least one week",
+            "At least six months",
+            "There is no need to wait"
           ],
           "answer": 1
         },
         {
-          "q": "Where do used blades go?",
+          "q": "A patient is taking anticoagulant (blood-thinning) medication. What do you do?",
           "options": [
-            "General waste",
-            "A sharps container, immediately",
-            "On the treatment surface",
-            "Back in the packet"
+            "Proceed with lighter suction",
+            "Cup only on the upper back",
+            "Do not perform wet cupping: it is contraindicated",
+            "Proceed after a hot bath"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What are the age guidelines for children?",
+          "options": [
+            "No dry cupping under 2 and no wet cupping under 6",
+            "No cupping at all under 12",
+            "No wet cupping under 2",
+            "There are no age limits"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Which of these is a no-go area for wet cupping because of a major artery?",
+          "options": [
+            "Between the shoulder blades",
+            "The wrist, over the radial artery",
+            "The upper back at T6 to T9",
+            "The calf muscle"
           ],
           "answer": 1
+        },
+        {
+          "q": "During treatment a patient turns pale, nauseous and dizzy. What should you do?",
+          "options": [
+            "Increase the suction to finish faster",
+            "Carry on and keep talking to them",
+            "Stop, let them rest lying down and offer natural or glucose water",
+            "Give them a strong coffee"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "How deep should incisions be in wet cupping?",
+          "options": [
+            "Into the muscle",
+            "Superficial, involving only the epidermis",
+            "As deep as needed to bleed freely",
+            "Over a visible vein"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which days of the lunar month are recommended for wet cupping?",
+          "options": [
+            "The 1st to the 7th",
+            "The 17th to the 27th, especially the 17th, 19th and 21st",
+            "Only at full moon",
+            "Any day, the moon makes no difference"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Which bloodborne diseases is a practitioner exposed to during wet cupping?",
+          "options": [
+            "HIV and Hepatitis B and C",
+            "Only fungal infections",
+            "Only tuberculosis",
+            "None, as long as gloves are worn"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How do you reduce the risk of Carpal Tunnel Syndrome from repetitive pumping?",
+          "options": [
+            "Pump faster to finish sooner",
+            "Avoid taking breaks",
+            "Use ergonomic tools and good posture, stretch, take breaks and rotate tasks",
+            "Only cup patients who are sitting"
+          ],
+          "answer": 2
         }
       ]
     },
