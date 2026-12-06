@@ -42,7 +42,7 @@ if (!val('SELECT COUNT(*) FROM courses')) {
     $c = $cur['course'];
     $cid = insert('courses', ['slug' => $c['slug'], 'title' => $c['title'], 'price' => $c['price'], 'active' => 1]);
     seed_modules($cid, $cur['modules']);
-    q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", "5") ON DUPLICATE KEY UPDATE v = VALUES(v)');
+    q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", "6") ON DUPLICATE KEY UPDATE v = VALUES(v)');
     echo "✓ Course seeded: {$c['title']}\n";
 
     $products = json_decode(file_get_contents(__DIR__ . '/products.json'), true);
@@ -68,7 +68,7 @@ if (isset($opts['refresh-curriculum'])) {
     q('DELETE FROM modules WHERE course_id = ?', [$cid]);
     seed_modules($cid, $cur['modules']);
     db()->commit();
-    q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", "5") ON DUPLICATE KEY UPDATE v = VALUES(v)');
+    q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", "6") ON DUPLICATE KEY UPDATE v = VALUES(v)');
     echo "✓ Curriculum refreshed (" . count($cur['modules']) . " modules)\n";
 }
 

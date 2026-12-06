@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 5) return;
+    if ($rev >= 6) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -16,6 +16,7 @@ function run_migrations(): void
         if ($rev < 3) { migrate_curriculum_v3(); $rev = 3; }
         if ($rev < 4) { migrate_curriculum_v4(); $rev = 4; }
         if ($rev < 5) { migrate_curriculum_v5(); $rev = 5; }
+        if ($rev < 6) { migrate_curriculum_v6(); $rev = 6; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -122,4 +123,14 @@ function sync_module_content(array $titles): void
             throw $e;
         }
     }
+}
+
+/** Module 1 keeps only its six intro videos: the shared slide presentation comes off its lessons. */
+function migrate_curriculum_v6(): void
+{
+    $mid = (int)val('SELECT id FROM modules WHERE title = "Welcome to the TCA Course" ORDER BY id LIMIT 1');
+    if (!$mid) return;
+    $slides = '%1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s%';
+    q('DELETE v FROM lesson_videos v JOIN lessons l ON l.id = v.lesson_id WHERE l.module_id = ? AND v.url LIKE ?', [$mid, $slides]);
+    q('UPDATE lessons SET video_url = "" WHERE module_id = ? AND video_url LIKE ?', [$mid, $slides]);
 }
