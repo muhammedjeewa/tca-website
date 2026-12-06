@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 9) return;
+    if ($rev >= 10) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -20,6 +20,7 @@ function run_migrations(): void
         if ($rev < 7) { migrate_curriculum_v7(); $rev = 7; }
         if ($rev < 8) { migrate_curriculum_v8(); $rev = 8; }
         if ($rev < 9) { migrate_curriculum_v9(); $rev = 9; }
+        if ($rev < 10) { exam_install(); $rev = 10; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');

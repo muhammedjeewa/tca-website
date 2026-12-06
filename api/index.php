@@ -8,6 +8,7 @@ require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/mail.php';
 require __DIR__ . '/lib/paystack.php';
 require __DIR__ . '/lib/learning.php';
+require __DIR__ . '/lib/exam.php';
 require __DIR__ . '/lib/migrate.php';
 
 send_security_headers();
@@ -23,6 +24,7 @@ function route(string $method, string $pattern, callable $handler): void
 require __DIR__ . '/routes/auth.php';
 require __DIR__ . '/routes/public.php';
 require __DIR__ . '/routes/portal.php';
+require __DIR__ . '/routes/exam.php';
 require __DIR__ . '/routes/admin.php';
 
 $path = '/' . trim((string)($_GET['__route'] ?? ''), '/');

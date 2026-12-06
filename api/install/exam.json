@@ -1,0 +1,922 @@
+{
+ "title": "Final Exam: Theory of Cupping Therapy",
+ "minutes": 60,
+ "pass_mark": 70,
+ "retake_price": 100,
+ "sections": [
+  {
+   "num": 1,
+   "title": "Multiple choice",
+   "marks": 2,
+   "questions": [
+    {
+     "q": "What is “cupping”?",
+     "options": [
+      "A massage technique using hands only",
+      "A traditional healing technique using suction cups on the skin",
+      "An electrical stimulation therapy",
+      "A herbal ingestion method"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which cupping method involves small controlled skin incisions?",
+     "options": [
+      "Dry cupping",
+      "Massage cupping",
+      "Wet cupping",
+      "Fire cupping"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In massage cupping, which oils are combined before applying cups?",
+     "options": [
+      "Tea tree and arnica oils",
+      "Lavender and eucalyptus oils",
+      "Peppermint and olive oils",
+      "Coconut and jojoba oils"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which of the following is a key benefit of wet cupping?",
+     "options": [
+      "Temporary muscle relaxation only",
+      "Detoxification and cleansing of “bad” blood",
+      "Permanent elimination of cellulite",
+      "Electrical nerve stimulation"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "TCA prefers which type of cups for practical portability and control?",
+     "options": [
+      "Bamboo cups",
+      "Glass cups",
+      "Screw-top cups",
+      "Pistol-handle valve (portable) cups"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "The first technical step in wet cupping is known as:",
+     "options": [
+      "Skin scarification",
+      "Post-cupping sign observation",
+      "Suction step forming the skin dome",
+      "Energy elixir phase"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Skin scarification incisions are typically:",
+     "options": [
+      "1–2 mm long and 0.1 mm deep",
+      "5–10 mm long and 1 mm deep",
+      "10–20 mm long and 5 mm deep",
+      "0.5 mm long and 0.01 mm deep"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "The “second suction” in wet cupping:",
+     "options": [
+      "Is applied before scarification",
+      "Draws out accumulated fluids through the incisions",
+      "Requires electrified cups",
+      "Uses herbal decoctions"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The Post-Cupping Sign typically resolves within:",
+     "options": [
+      "A few hours",
+      "Several days",
+      "One month",
+      "It is permanent"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is the typical volume of fluid removed during the second suction in a single wet cupping application?",
+     "options": [
+      "1–5 mL",
+      "5–100 mL",
+      "100–200 mL",
+      "200–500 mL"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "TCA’s preferred cupping apparatus includes:",
+     "options": [
+      "Variable-sized plastic cups and a manual hand-held pump",
+      "Electric cupping machine only",
+      "Bamboo cups exclusively",
+      "No cups—only massage"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which element in Chinese medicine is associated with the Liver/Gallbladder meridians?",
+     "options": [
+      "Fire",
+      "Wood",
+      "Earth",
+      "Water"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "In the Generating (Mother-Child) cycle, Water “creates” which element?",
+     "options": [
+      "Fire",
+      "Earth",
+      "Wood",
+      "Metal"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "In the Controlling (Father-Child) cycle, Fire controls:",
+     "options": [
+      "Wood",
+      "Earth",
+      "Metal",
+      "Water"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "An “overacting” sequence occurs when one element:",
+     "options": [
+      "Fails to nourish its child",
+      "Excessively controls another",
+      "Becomes too weak",
+      "Changes season"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "An “insulting” sequence is when the controlled element:",
+     "options": [
+      "Becomes mother of another",
+      "Reverses roles and dominates its controller",
+      "Is in perfect balance",
+      "Is always healthy"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How many main paired meridians are there?",
+     "options": [
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which midline meridian governs Yin energy?",
+     "options": [
+      "Governing Vessel (GV)",
+      "Conception Vessel (CV)",
+      "Heart meridian",
+      "Kidney meridian"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which midline meridian governs Yang energy?",
+     "options": [
+      "Lung meridian",
+      "Large Intestine meridian",
+      "Governing Vessel (GV)",
+      "Spleen meridian"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "At the organismal level of organization, the body is:",
+     "options": [
+      "Atoms only",
+      "A group of cells",
+      "A complete, integrated living system",
+      "Only organs"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Which tissue type covers body surfaces and lines cavities?",
+     "options": [
+      "Muscle",
+      "Nervous",
+      "Connective",
+      "Epithelial"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Glass cups are preferred because they are:",
+     "options": [
+      "Opaque and light",
+      "Easy to sterilize and transparent",
+      "Made of bamboo",
+      "Disposable only"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A major limitation of bamboo cups is:",
+     "options": [
+      "They are transparent",
+      "Difficult sterilization due to porosity",
+      "They can be autoclaved easily",
+      "They require electricity"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Screw-top cups advantage is:",
+     "options": [
+      "Electronic control",
+      "Precise manual suction adjustment",
+      "Fire-based suction",
+      "Magnetic therapy only"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Silicone cups differ from rubber cups in that they:",
+     "options": [
+      "Cannot be boiled",
+      "Are less durable",
+      "Can be sterilized by boiling",
+      "Are single-use only"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Patient positioning for wet cupping on the back is:",
+     "options": [
+      "Supine (face up)",
+      "Prone (face down)",
+      "Sitting upright",
+      "Standing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Ideal timing for wet cupping in lunar month is between the:",
+     "options": [
+      "1st and 5th",
+      "10th and 15th",
+      "17th and 27th",
+      "28th and 30th"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "For wet cupping, practitioners must wear all EXCEPT:",
+     "options": [
+      "Latex gloves",
+      "Plastic apron",
+      "Mask",
+      "No protective eyewear"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "Risk of infection in wet cupping includes transmission of:",
+     "options": [
+      "Common cold only",
+      "HIV, Hepatitis B/C",
+      "Sunburn",
+      "Motion sickness"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "A fire cupping hazard is:",
+     "options": [
+      "Blade lacerations only",
+      "Burn injuries from alcohol-soaked cotton",
+      "Excessive suction only",
+      "Electrocution"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What dietary advice is recommended one hour after a wet cupping session?",
+     "options": [
+      "Eat a heavy meal immediately",
+      "Avoid all food for four hours",
+      "Consume foods rich in healthy fats and proteins",
+      "Only drink caffeinated beverages"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "A sign of nerve entrapment is:",
+     "options": [
+      "Improved strength",
+      "Numbness or tingling in hands",
+      "Excessive sweating only",
+      "Rapid hair growth"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Meridian imbalances can manifest as:",
+     "options": [
+      "Only emotional symptoms",
+      "Pain or weakness along the channel",
+      "Instant healing",
+      "No physical signs"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The Small Intestine meridian is most active between:",
+     "options": [
+      "1–3 AM",
+      "1–3 PM",
+      "3–5 AM",
+      "3–5 PM"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The Triple Warmer (San Jiao) meridian peak time is:",
+     "options": [
+      "7–9 AM",
+      "9–11 PM",
+      "11 AM–1 PM",
+      "5–7 PM"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Heart meridian peak activity is at:",
+     "options": [
+      "3–5 AM",
+      "11 AM–1 PM",
+      "1–3 PM",
+      "5–7 PM"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Large Intestine meridian problems often include:",
+     "options": [
+      "Hip pain",
+      "Shoulder arthritis",
+      "Gallstones",
+      "Migraine only"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Kidney meridian imbalances can manifest as:",
+     "options": [
+      "Fear and timidity",
+      "Euphoria only",
+      "Skin rashes only",
+      "Excessive laughing"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The Stomach meridian is most active between:",
+     "options": [
+      "5–7 AM",
+      "7–9 AM",
+      "1–3 PM",
+      "3–5 PM"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "To stimulate a meridian using magnets, apply the:",
+     "options": [
+      "North pole",
+      "South pole",
+      "Both poles simultaneously",
+      "No magnet"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "At the end of a session, patients are given a tonic of:",
+     "options": [
+      "Coffee and sugar",
+      "One drop of Shilajit in water",
+      "Alcohol",
+      "Pure tea tree oil"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The Relaxation Initiation Phase includes serving:",
+     "options": [
+      "Coffee",
+      "Green tea",
+      "Soda",
+      "Wine"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "During Neck Energy Harmonization, the head is first held in:",
+     "options": [
+      "90° downward tilt",
+      "Neutral (in-line) position",
+      "45° upward tilt",
+      "Side-lying"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Muscle Flow Therapy begins with use of the:",
+     "options": [
+      "Massage gun on the back",
+      "Electric cupping machine",
+      "Bamboo cups only",
+      "No apparatus"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Circulation Activation Phase uses a spray of:",
+     "options": [
+      "Lavender oil only",
+      "Tea tree and arnica oil",
+      "Peppermint oil only",
+      "Plain water"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Patients with a pacemaker should:",
+     "options": [
+      "Undergo wet cupping",
+      "Avoid cupping entirely",
+      "Only do dry cupping",
+      "Only do massage cupping"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which area must NEVER be bled in wet cupping?",
+     "options": [
+      "Between shoulder blades",
+      "Carotid artery in the neck",
+      "Anterior foot point",
+      "Occipital area"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The digestive system does NOT include:",
+     "options": [
+      "Salivary glands",
+      "Liver",
+      "Gallbladder",
+      "Spleen"
+     ],
+     "answer": 3
+    },
+    {
+     "q": "How many cervical vertebrae are in the neck?",
+     "options": [
+      "5",
+      "7",
+      "12",
+      "14"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "The coronal plane divides the body into:",
+     "options": [
+      "Right and left halves",
+      "Superior and inferior parts",
+      "Front (anterior) and back (posterior) parts",
+      "Diagonal sections"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "num": 2,
+   "title": "True or false",
+   "marks": 2,
+   "questions": [
+    {
+     "q": "Dry cupping permanently removes toxins.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Wet cupping involves small skin incisions.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Bamboo cups are transparent.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Glass cups can be sterilized in an autoclave.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Screw-top cups are ideal for wet cupping.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Silicone cups withstand boiling and can be sterilized.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Fire cupping hazards include asphyxiation from fumes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The TCA equipment checklist includes a massage gun.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Pregnant women may undergo wet cupping safely without restriction.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Cupping should avoid the radial artery at the wrist.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "There are 14 pairs of main meridians.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Heart meridian peak time is 11 AM–1 PM.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Bladder meridian peak time is 3–5 AM.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Spleen meridian treats abdominal distension.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Lung meridian max activity is 5–7 AM.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Governing Vessel influences front (Yin) energy.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Conception Vessel influences Yin energy.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "TCA’s preferred cups are made of aluminum.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Meridian imbalances often have emotional components.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Overacting sequence is when the child element rebels.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Insulting sequence is a reversal of the controlling cycle.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The manual lists five standard cupping points for stress relief.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The equipment checklist includes scented candles.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Massage cupping uses peppermint oil in TCA practice.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Treatment rooms should be comfortably warm for cupping.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Skin incisions for wet cupping are 1 mm deep.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Varicose veins are safe sites for bloodletting.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Post-Cupping Sign disappears naturally in days.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Informed consent is required before cupping.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Practitioners wear masks during wet cupping.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Wet cupping may remove 5–100 mL of fluid.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Silicone cups are preferred over rubber for professional use.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Tea tree oil in massage cupping helps cleanse skin.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Massage cupping cannot be combined with oil.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Magnetic therapy uses magnets placed along meridians to balance Qi.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Patients should avoid cold drinks immediately post-cupping.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Single-use blades are mandatory for wet cupping.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Manual states to avoid cupping immediately after a bath.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The five elements include Earth, Water, Fire, Air, and Metal.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Wood element is associated with spring and green.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Fire element peaks in summer and is red.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Metal element is linked to lungs and white color.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Water element rules in winter and is black.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Earth element flourishes in Indian Summer and is yellow.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Acute pain is best treated by local points only.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Distant points help with acute conditions.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Self-diagnosis by pressing tender points is recommended.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The Gallbladder meridian is paired with the Liver meridian and corresponds to the Wood element.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "The cervical spine has greatest range of motion.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Planes of motion include coronal, sagittal, and transverse.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0
+    }
+   ]
+  }
+ ]
+}

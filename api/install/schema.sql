@@ -257,3 +257,36 @@ CREATE TABLE IF NOT EXISTS activity_log (
   KEY idx_action (action),
   KEY idx_created (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS exam_questions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  course_id INT UNSIGNED NOT NULL,
+  section TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  section_title VARCHAR(80) NOT NULL DEFAULT '',
+  sort INT NOT NULL DEFAULT 0,
+  question TEXT NOT NULL,
+  options TEXT NOT NULL,
+  answer TINYINT UNSIGNED NOT NULL,
+  marks TINYINT UNSIGNED NOT NULL DEFAULT 2,
+  shuffle TINYINT(1) NOT NULL DEFAULT 1,
+  KEY idx_exq_course (course_id, section, sort)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS exam_attempts (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  course_id INT UNSIGNED NOT NULL,
+  attempt_no INT UNSIGNED NOT NULL DEFAULT 1,
+  status ENUM('in_progress','submitted') NOT NULL DEFAULT 'in_progress',
+  started_at DATETIME NOT NULL,
+  expires_at DATETIME NOT NULL,
+  submitted_at DATETIME NULL,
+  paper MEDIUMTEXT NOT NULL,
+  answers MEDIUMTEXT NULL,
+  score INT NULL,
+  total INT NULL,
+  percent INT NULL,
+  passed TINYINT(1) NOT NULL DEFAULT 0,
+  timed_out TINYINT(1) NOT NULL DEFAULT 0,
+  KEY idx_exa_user (user_id, course_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

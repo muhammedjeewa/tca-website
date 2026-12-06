@@ -20,7 +20,7 @@ route('GET', '/health', function () {
 
 route('GET', '/products', function () {
     header('Cache-Control: public, max-age=60');
-    $list = array_map('product_out', rows('SELECT * FROM products WHERE active = 1 ORDER BY sort, id'));
+    $list = array_map('product_out', rows('SELECT * FROM products WHERE active = 1 AND category <> "exam" ORDER BY sort, id'));
     json_out([
         'products' => $list,
         'settings' => [
@@ -123,6 +123,7 @@ route('GET', '/payments/paystack/callback', function () {
     }
     $dest = '/portal';
     if ($order && !val('SELECT 1 FROM enrolments WHERE order_id = ?', [$order['id']])) $dest = '/order/' . rawurlencode($order['number']);
+    if ($order && val('SELECT 1 FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ? AND p.slug = ?', [$order['id'], EXAM_RETAKE_SLUG])) $dest = '/portal/exam';
     header('Location: ' . app_url($dest), true, 302);
     exit;
 });

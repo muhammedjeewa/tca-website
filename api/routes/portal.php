@@ -46,6 +46,13 @@ route('GET', '/portal/dashboard', function () {
             'next' => $sum['next'], 'streak_days' => streak_days($u['id']),
         ];
         $out['modules'] = array_map(fn($m) => array_diff_key($m, ['lessons' => 1]), $st['modules']);
+        if (exam_question_count((int)$course['id'])) {
+            $ea = exam_attempts_for($u['id'], (int)$course['id']);
+            $best = null; foreach ($ea as $a) if ($a['percent'] !== null && ($best === null || $a['percent'] > $best)) $best = (int)$a['percent'];
+            $out['exam'] = ['unlocked' => $sum['complete'] || unlock_all_user($u['id']) || $u['role'] !== 'student', 'attempts' => count($ea),
+                'passed' => (bool)exam_passed($u['id'], (int)$course['id']), 'best' => $best,
+                'in_progress' => (bool)array_filter($ea, fn($a) => $a['status'] === 'in_progress')];
+        }
     }
     q('UPDATE notifications SET read_at = ? WHERE user_id = ? AND read_at IS NULL', [now(), $u['id']]);
     json_out($out);
@@ -180,9 +187,15 @@ route('GET', '/portal/certificate', function () {
     $course = main_course();
     $enr = enrolment_for($u['id'], (int)$course['id']);
     $st = course_state($u['id'], (int)$course['id']);
-    if (!$enr || !$enr['completed_at'] || !$st['summary']['complete']) json_out(['complete' => false, 'progress' => $st['summary']['progress']]);
+    $hasExam = exam_question_count((int)$course['id']) > 0;
+    $exam = $hasExam ? exam_passed($u['id'], (int)$course['id']) : null;
+    if (!$enr || !$st['summary']['complete'] || ($hasExam ? !$exam : !$enr['completed_at'])) {
+        json_out(['complete' => false, 'progress' => $st['summary']['progress'], 'modules_complete' => $st['summary']['complete'], 'needs_exam' => $hasExam]);
+    }
+    if (!$enr['completed_at']) { $enr['completed_at'] = $exam['submitted_at']; update('enrolments', ['completed_at' => $enr['completed_at']], 'id = ?', [$enr['id']]); }
     json_out([
         'complete' => true, 'name' => $u['first_name'] . ' ' . $u['last_name'], 'course' => $course['title'],
+        'exam_percent' => $exam ? (int)$exam['percent'] : null, 'exam_date' => $exam['submitted_at'] ?? null,
         'avg_score' => $st['summary']['avg_score'], 'completed_at' => $enr['completed_at'],
         'reference' => 'TCA-' . strtoupper(substr(hash('sha256', $enr['id'] . '|' . $u['id'] . '|' . $enr['completed_at'] . '|' . config('cron_key')), 0, 10)),
     ]);
