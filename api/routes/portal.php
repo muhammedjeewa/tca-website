@@ -120,6 +120,20 @@ route('GET', '/portal/quiz/:id', function ($p) {
     json_out(['module' => ['id' => (int)$m['id'], 'num' => $m['num'], 'title' => $m['title']], 'questions' => $qs, 'pass_mark' => pass_mark()]);
 });
 
+// Marks one answer as the student goes, and reveals the right one
+route('POST', '/portal/quiz/:id/check', function ($p) {
+    $u = require_user();
+    $m = row('SELECT * FROM modules WHERE id = ?', [(int)$p['id']]);
+    if (!$m) fail('Quiz not found.', 404);
+    require_student_access($u, (int)$m['course_id']);
+    if ($u['role'] === 'student' && !module_unlocked(course_state($u['id'], (int)$m['course_id']), (int)$m['id'])) fail('This quiz is locked.', 403);
+    if (!rate_limit('quizcheck:' . $u['id'], 300, 3600)) fail('Take a short break and try again shortly.', 429);
+    $in = input();
+    $q = row('SELECT id, answer FROM quiz_questions WHERE id = ? AND module_id = ?', [(int)($in['question_id'] ?? 0), $m['id']]);
+    if (!$q) fail('Question not found.', 404);
+    json_out(['ok' => (int)($in['answer'] ?? -1) === (int)$q['answer'], 'correct' => (int)$q['answer']]);
+});
+
 route('POST', '/portal/quiz/:id', function ($p) {
     $u = require_user();
     $m = row('SELECT * FROM modules WHERE id = ?', [(int)$p['id']]);
