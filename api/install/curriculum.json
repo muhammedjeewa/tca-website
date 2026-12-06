@@ -739,7 +739,12 @@
               "url": "https://drive.google.com/file/d/14U-qzpWSB1vgCgrTcURg6_5bS_fgs16P/preview"
             }
           ],
-          "resources": []
+          "resources": [
+            {
+              "title": "Inside the Operating System: module manual (PDF)",
+              "url": "/downloads/module-4-inside-the-operating-system.pdf"
+            }
+          ]
         },
         {
           "title": "Blood chemistry and disease: reading the internal diagnostics",
@@ -840,54 +845,104 @@
       ],
       "quiz": [
         {
-          "q": "What happens to healthy red blood cells during selective filtration?",
+          "q": "What is the 'skin dome' in cupping?",
           "options": [
-            "They are drawn out first",
-            "They stay inside the vessels because they are too large to pass",
-            "They are destroyed",
-            "They change colour"
+            "A bruise left after treatment",
+            "The skin and tissue lifted into the cup by negative pressure",
+            "The first incision",
+            "A scar that forms after healing"
           ],
           "answer": 1
         },
         {
-          "q": "How deep is a TCA scarification incision?",
+          "q": "Why can disease-causing substances leave the capillaries while intact blood cells stay inside?",
           "options": [
-            "0.1 mm",
-            "1 cm",
-            "5 mm",
-            "2 cm"
+            "Blood cells are smaller than the substances",
+            "Both pass through equally",
+            "The substances are measured in nanometres and pass through capillary pores, while blood cells are measured in microns and cannot",
+            "Neither can pass through the capillary wall"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Gout is caused by elevated levels of which substance?",
+          "options": [
+            "Uric acid",
+            "Iron",
+            "Glucose",
+            "Calcium"
           ],
           "answer": 0
         },
         {
-          "q": "What is Step 3 of the wet cupping mechanism?",
+          "q": "What is the correct order of the three technical steps of wet cupping?",
           "options": [
-            "Scarification",
-            "The purge: second suction",
-            "Skin doming",
-            "Massage"
+            "Scarification, suction, second suction",
+            "Second suction, suction, scarification",
+            "Suction, second suction, scarification",
+            "Suction, scarification, second suction"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "What is the main purpose of skin scarification?",
+          "options": [
+            "To decorate the skin",
+            "To open the skin barrier so the collected fluids can be drawn out by the second suction",
+            "To sterilise the area",
+            "To cool the skin down"
           ],
           "answer": 1
         },
         {
-          "q": "The post-cupping sign is:",
+          "q": "Why does the excreted bloody fluid coagulating quickly matter?",
           "options": [
-            "A bruise from ruptured vessels",
-            "Capillary dilation that fades in a few days",
-            "A burn",
-            "Permanent"
+            "It prevents excessive fluid loss and consolidates the excreted substances",
+            "It sterilises the cup",
+            "It shows the treatment failed",
+            "It has no purpose"
           ],
-          "answer": 1
+          "answer": 0
         },
         {
-          "q": "What is the primary wellness zone for a healthy client?",
+          "q": "How does the post-cupping sign differ from purpura?",
           "options": [
-            "The front of the neck",
-            "Between the shoulder blades",
-            "The wrist",
-            "Behind the ankle"
+            "They are exactly the same",
+            "The post-cupping sign always needs medical attention",
+            "The post-cupping sign is temporary and harmless; purpura comes from ruptured vessels and may need medical attention",
+            "Purpura is caused by the cup's suction"
           ],
-          "answer": 1
+          "answer": 2
+        },
+        {
+          "q": "After wet cupping, how is new interstitial fluid formed?",
+          "options": [
+            "It is added from the cup",
+            "Only by drinking water",
+            "Only by the liver",
+            "By filtration at the arterial ends of capillaries and reabsorption at the venous ends"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "What does a darker skin reaction after cupping suggest?",
+          "options": [
+            "More congestion in the corresponding organ",
+            "Better health in that area",
+            "That the cup was dirty",
+            "That the client is dehydrated"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Which meridians belong to the Wood element?",
+          "options": [
+            "Heart and Small Intestine",
+            "Stomach and Spleen",
+            "Liver and Gallbladder",
+            "Lung and Large Intestine"
+          ],
+          "answer": 2
         }
       ]
     },
@@ -909,6 +964,10 @@
             }
           ],
           "resources": [
+            {
+              "title": "The Ancient Grid: module manual (PDF)",
+              "url": "/downloads/module-5-the-ancient-grid.pdf"
+            },
             {
               "title": "Chinese Medicine & Meridian System (PDF)",
               "url": "https://drive.google.com/file/d/1iaBS4ZiFkldKvhCQhjeLVo7Z1UG2ear1/view"
@@ -978,34 +1037,104 @@
       ],
       "quiz": [
         {
-          "q": "Which of these is one of the Five Elements in TCM?",
+          "q": "How many meridians make up the bio-energy circulation system?",
           "options": [
-            "Air",
-            "Metal",
-            "Light",
-            "Stone"
+            "5 main meridians",
+            "12 main meridians and 2 midline meridians",
+            "24 meridians with no midline",
+            "8 main meridians and 1 midline"
           ],
           "answer": 1
         },
         {
-          "q": "In TCM, meridians are described as:",
+          "q": "What is the front midline meridian called?",
           "options": [
-            "Bones",
-            "Pathways",
-            "Muscles",
-            "Organs"
+            "The Governing Vessel",
+            "The Triple Warmer",
+            "The Conception Vessel",
+            "The Pericardium"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What do points below the knees or elbows treat?",
+          "options": [
+            "Local conditions and distant conditions along the related meridian",
+            "Only local conditions",
+            "Only emotional conditions",
+            "Nothing, they are not used"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "For acute, painful conditions, which points do you focus on?",
+          "options": [
+            "Only local points",
+            "No points until the pain settles",
+            "Random points",
+            "Distant points, for immediate relief"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "How are chronic conditions treated?",
+          "options": [
+            "With distant points only",
+            "By combining distant points with local points",
+            "With local points only",
+            "They are never treated with points"
           ],
           "answer": 1
         },
         {
-          "q": "When selecting points, a responsible practitioner combines tradition with:",
+          "q": "Eye problems may be linked to which meridians?",
           "options": [
-            "Guesswork",
-            "Anatomy and safety knowledge",
-            "Client's star sign",
-            "Nothing else"
+            "Kidney and Liver",
+            "Heart and Small Intestine",
+            "Stomach and Spleen",
+            "Lung only"
           ],
-          "answer": 1
+          "answer": 0
+        },
+        {
+          "q": "For circulation problems in the arms and hands, where do you treat?",
+          "options": [
+            "The feet",
+            "The abdomen",
+            "The shoulders, shoulder blades and base of the neck",
+            "The knees"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "When tracing a meridian, how do you strengthen it?",
+          "options": [
+            "Trace in the opposite direction",
+            "Press as hard as possible",
+            "Shake the client's hand",
+            "Follow the direction of its normal energy flow"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "Which emotion is linked to the Kidneys?",
+          "options": [
+            "Fear",
+            "Grief",
+            "Anger",
+            "Joy"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What does tenderness on one side of a pair of meridians indicate?",
+          "options": [
+            "Nothing important",
+            "An infection",
+            "An energy imbalance between the two sides",
+            "A fracture"
+          ],
+          "answer": 2
         }
       ]
     },
@@ -1043,6 +1172,10 @@
             }
           ],
           "resources": [
+            {
+              "title": "Hardware Architecture: module manual (PDF)",
+              "url": "/downloads/module-6-hardware-architecture.pdf"
+            },
             {
               "title": "Anatomy for Cupping Practitioners (PDF)",
               "url": "https://drive.google.com/file/d/1P1a8ZPURyZJ4huM0OWSyyoVEhK2hdRbx/view"
@@ -1112,34 +1245,104 @@
       ],
       "quiz": [
         {
-          "q": "Which system includes the skin?",
+          "q": "What is the basic structural and functional unit of life?",
           "options": [
-            "Integumentary",
-            "Skeletal",
-            "Endocrine",
-            "Digestive"
+            "The atom",
+            "The cell",
+            "The tissue",
+            "The organ"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "How many basic tissue types does the human body have?",
+          "options": [
+            "Two",
+            "Six",
+            "Four",
+            "Ten"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Which system includes the skin, hair, nails, sweat glands and sebaceous glands?",
+          "options": [
+            "The integumentary system",
+            "The musculoskeletal system",
+            "The endocrine system",
+            "The lymphatic system"
           ],
           "answer": 0
         },
         {
-          "q": "Which area should be avoided when cupping?",
+          "q": "Where are blood cells produced?",
           "options": [
-            "Upper back muscles",
-            "Front of the neck over major vessels",
-            "Shoulders",
-            "Thighs (without contraindications)"
+            "In the skin",
+            "In the stomach",
+            "In the lungs",
+            "In the bone marrow of larger bones"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "How many individual bones form the spinal column?",
+          "options": [
+            "24",
+            "33",
+            "12",
+            "7"
           ],
           "answer": 1
         },
         {
-          "q": "Cupping over varicose veins is:",
+          "q": "How many cervical (neck) vertebrae are there?",
           "options": [
-            "Recommended",
-            "To be avoided",
-            "Required",
-            "Only done with fire"
+            "7",
+            "5",
+            "12",
+            "4"
           ],
-          "answer": 1
+          "answer": 0
+        },
+        {
+          "q": "Which region of the spine bears the most weight?",
+          "options": [
+            "The cervical vertebrae",
+            "The thoracic vertebrae",
+            "The lumbar vertebrae",
+            "The coccyx"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "What do the thoracic vertebrae connect to?",
+          "options": [
+            "The skull",
+            "The pelvis",
+            "The tailbone",
+            "The ribs"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "What is the primary function of the immune system?",
+          "options": [
+            "To tell the body's own cells from alien cells and destroy the alien ones",
+            "To produce urine",
+            "To digest food",
+            "To pump blood"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "How does the endocrine system regulate the body?",
+          "options": [
+            "Through nerve impulses only",
+            "Through lymph",
+            "Through hormones",
+            "Through red blood cells"
+          ],
+          "answer": 2
         }
       ]
     },
@@ -1165,6 +1368,10 @@
             }
           ],
           "resources": [
+            {
+              "title": "The Full Hijama Protocol: module manual (PDF)",
+              "url": "/downloads/module-7-the-full-hijama-protocol.pdf"
+            },
             {
               "title": "Cupping Points & Procedures (PDF)",
               "url": "https://drive.google.com/file/d/1PwrfjMrvsPHN5XjV2_MBbP2dB_MEL1-5/view"
@@ -1222,34 +1429,104 @@
       ],
       "quiz": [
         {
-          "q": "What is the first step of the academy procedure?",
+          "q": "Where is the Head Summit point?",
           "options": [
-            "Apply cups",
-            "Assess the client",
-            "Remove cups",
-            "Record notes"
+            "Behind the ear",
+            "At the crown, where a line between the ear tips crosses the midline",
+            "In the middle of the forehead",
+            "At the nape of the neck"
           ],
           "answer": 1
         },
         {
-          "q": "Facial cupping should use:",
+          "q": "For which patients should cupping on the Head Summit be avoided?",
           "options": [
-            "Strong static suction",
-            "Light, moving suction",
-            "Wet cupping",
-            "Fire cups"
+            "Patients with headaches",
+            "Patients with a strong constitution",
+            "Patients with severe blood deficiency",
+            "Patients with irritability"
           ],
-          "answer": 1
+          "answer": 2
         },
         {
-          "q": "Which is good aftercare advice?",
+          "q": "The four Brain Function points are recommended for which conditions?",
           "options": [
-            "Hydrate and rest",
-            "Run a marathon straight away",
-            "Scratch the area",
-            "Ignore any problems"
+            "Poor memory, Alzheimer's, dementia, Parkinson's and insomnia",
+            "Toothache",
+            "Lower back pain",
+            "Fever only"
           ],
           "answer": 0
+        },
+        {
+          "q": "How is the Ear Apex point treated?",
+          "options": [
+            "With a large cup for 20 minutes",
+            "With dry cupping only",
+            "With massage only",
+            "Pierced with a lancet, with 20 to 50 drops gently squeezed out from each ear"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "Where is the Epilepsy point?",
+          "options": [
+            "Two finger breadths behind the Head Summit point",
+            "Two finger breadths in front of the Head Summit point",
+            "On the wrist",
+            "On the nape of the neck"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Where is the Mania point?",
+          "options": [
+            "Two finger breadths behind the Head Summit point",
+            "Two finger breadths in front of the Head Summit point",
+            "On the forehead",
+            "Behind the knee"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "When must the Shoulder Tension point not be used?",
+          "options": [
+            "In clients with neck pain",
+            "In clients over 30",
+            "During pregnancy, as it may cause miscarriage",
+            "It has no contraindications"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Where is the Stomach point?",
+          "options": [
+            "Two fingers lateral to the spine at T5",
+            "On the navel",
+            "At the base of the skull",
+            "Two fingers lateral to the spine at the level of T12"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "When should the Heart Disease point be used?",
+          "options": [
+            "Only in conditions of excess, after checking the client is not on anticoagulants",
+            "Only in deficiency conditions",
+            "On every client",
+            "Only on children"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The Head Corner point is mainly used for which symptoms?",
+          "options": [
+            "Knee pain",
+            "Constipation",
+            "Splitting and frontal headaches, migraines with eye pain and dizziness",
+            "Menstrual cramps"
+          ],
+          "answer": 2
         }
       ]
     },
@@ -1271,6 +1548,10 @@
             }
           ],
           "resources": [
+            {
+              "title": "Precision Targeting & the Precision Incision: module manual (PDF)",
+              "url": "/downloads/module-8-precision-targeting.pdf"
+            },
             {
               "title": "TCA Equipment Checklist (PDF)",
               "url": "https://drive.google.com/file/d/1IFNoYAG7PsN4MFWhvhoQBcgOf1ytxS9U/view"
@@ -1304,24 +1585,104 @@
       ],
       "quiz": [
         {
-          "q": "The new-patient checklist should be used:",
+          "q": "Where is the Colon point?",
           "options": [
-            "Only if the client asks",
-            "With every new client",
-            "Once a year",
-            "Never"
+            "Two fingers lateral to the spine at T12",
+            "Two fingers lateral to the spine, level with L4",
+            "On the navel",
+            "On the back of the neck"
           ],
           "answer": 1
         },
         {
-          "q": "Which item belongs on a new-patient checklist?",
+          "q": "Where is the Revive Respiration point?",
           "options": [
-            "Client's favourite colour",
-            "Health history and contraindication screening",
-            "Social media handles",
-            "None of these"
+            "On the big toe",
+            "On the earlobe",
+            "On the radial side of the thumb, 2 mm from the corner of the nail",
+            "In the centre of the palm"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "Who may treat the Breast Excess point, and when?",
+          "options": [
+            "Only a female practitioner for a female patient, and only in cases of excess",
+            "Any practitioner, at any time",
+            "Only in deficiency cases",
+            "Only on children"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "If a condition is due to deficiency, what should you do instead of bleeding?",
+          "options": [
+            "Make deeper incisions",
+            "Draw more blood",
+            "Use a larger blade",
+            "Apply dry cupping"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "How is the Stomach Fire point on the second toe treated?",
+          "options": [
+            "With a large cup for 30 minutes",
+            "Only in acute emergencies: an incision without a cup, squeezing out 2 to 5 drops",
+            "With dry cupping only",
+            "With massage only"
           ],
           "answer": 1
+        },
+        {
+          "q": "Where are the Hand Malaria points?",
+          "options": [
+            "On the back of the hand, at the webs between the fingers",
+            "In the centre of the palm",
+            "On the wrist crease",
+            "On the fingertips"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Where is the First Liver point?",
+          "options": [
+            "On the heel",
+            "Behind the knee",
+            "2 mm from the lateral corner of the big toe nail",
+            "On the inner ankle"
+          ],
+          "answer": 2
+        },
+        {
+          "q": "The Second Liver point is used for which symptoms?",
+          "options": [
+            "Knee pain",
+            "Chronic cough",
+            "Acne only",
+            "Extreme irritability, red face and eyes, burning urination and vertex headaches"
+          ],
+          "answer": 3
+        },
+        {
+          "q": "Where is the Sea of Blood point?",
+          "options": [
+            "About 2.5 finger widths above the inner upper border of the kneecap, with the knee bent",
+            "Below the kneecap",
+            "On the outer ankle",
+            "On the hip bone"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "The Thigh Side point is commonly used for which problems?",
+          "options": [
+            "Headaches",
+            "Asthma",
+            "Sciatica, leg weakness and numbness, and post-stroke leg symptoms",
+            "Toothache"
+          ],
+          "answer": 2
         }
       ]
     },
@@ -1337,7 +1698,12 @@
           "minutes": 10,
           "notes": "The TCA session follows the same 11-step process every time, so every client gets the same calm, safe and professional experience. This lesson covers the setup and the first phase.\n\n## Step 1: Introduction and setup\n\n- Greet your client with a smile and introduce yourself if it is their first consultation.\n- Set up all your equipment exactly as shown in the practical training and tutorials before the client lies down.\n\n## Step 2: Relaxation initiation phase\n\nThis phase relaxes the mind and body and captures all the information you need before treatment.\n\n- Offer green tea: serve a warm cup and explain its calming benefits to set a positive tone.\n- Create a relaxing atmosphere: light a scented candle while the client enjoys the tea.\n- Complete the TCA forms and questionnaires while they drink, and make sure every required document is signed.\n- Prepare for after the session: rinse the tea cup, refill it halfway with water and let it cool, ready for the Shilajit tonic at the end.",
           "videos": [],
-          "resources": []
+          "resources": [
+            {
+              "title": "TCA 11 Step Process: module manual (PDF)",
+              "url": "/downloads/module-9-tca-11-step-process.pdf"
+            }
+          ]
         },
         {
           "title": "Step 3: Neck energy harmonisation",

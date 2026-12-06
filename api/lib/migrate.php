@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 7) return;
+    if ($rev >= 8) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -18,6 +18,7 @@ function run_migrations(): void
         if ($rev < 5) { migrate_curriculum_v5(); $rev = 5; }
         if ($rev < 6) { migrate_curriculum_v6(); $rev = 6; }
         if ($rev < 7) { migrate_curriculum_v7(); $rev = 7; }
+        if ($rev < 8) { migrate_curriculum_v8(); $rev = 8; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -147,6 +148,11 @@ function migrate_curriculum_v7(): void
  * Matches the live modules to curriculum.json by title: adds any module that is missing (with its
  * lessons and quiz) and sets every module's number and order. Existing lessons and progress are kept.
  */
+function migrate_curriculum_v8(): void
+{
+    sync_module_content(['Inside the Operating System', 'The Ancient Grid', 'Hardware Architecture', 'The Full Hijama Protocol', 'Precision Targeting & the Precision Incision', 'TCA 11 Step Process']);
+}
+
 function sync_module_order(): void
 {
     $cur = json_decode((string)file_get_contents(__DIR__ . '/../install/curriculum.json'), true);
