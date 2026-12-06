@@ -8,8 +8,10 @@ require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/mail.php';
 require __DIR__ . '/lib/paystack.php';
 require __DIR__ . '/lib/learning.php';
+require __DIR__ . '/lib/migrate.php';
 
 send_security_headers();
+try { run_migrations(); } catch (Throwable $e) { error_log('TCA migration failed: ' . $e->getMessage()); }
 
 $routes = [];
 function route(string $method, string $pattern, callable $handler): void

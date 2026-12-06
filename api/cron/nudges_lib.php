@@ -25,7 +25,7 @@ function run_nudges(): int
         $target = $days >= $d3 ? 3 : ($days >= $d2 ? 2 : ($days >= $d1 ? 1 : 0));
         if ($target <= $level) continue;
         $next = course_state((int)$e['user_id'], (int)$e['course_id'])['summary'];
-        $step = $next['next'] ? "Module {$next['next']['module_num']}: {$next['next']['title']}" : 'your next lesson';
+        $step = $next['next'] ? module_label($next['next']['module_num']) . ": {$next['next']['title']}" : 'your next lesson';
         [$title, $body] = [
             1 => ['Your next lesson is waiting', "You are {$next['progress']}% through the programme. Pick up where you left off with $step. Even 15 minutes today makes a difference."],
             2 => ['Keep your momentum going', "It has been a week since your last lesson. Your progress is saved and $step is ready for you. Small, steady steps build real skill."],

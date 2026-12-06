@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/** "Introduction" for module 00, otherwise "Module 3". */
+function module_label($num): string
+{
+    return (int)$num === 0 ? 'Introduction' : 'Module ' . (int)$num;
+}
+
 function pass_mark(): int
 {
     return max(1, min(100, (int)setting('pass_mark', 70)));
@@ -158,11 +164,11 @@ function check_milestones(int $userId, int $courseId, int $moduleId): void
         $type = 'milestone_module_' . $moduleId;
         if (!val('SELECT 1 FROM notifications WHERE user_id = ? AND type = ?', [$userId, $type])) {
             $next = $st['summary']['next'];
-            notify($userId, $type, "Module {$m['num']} complete!",
-                "Brilliant work. You have completed Module {$m['num']}: {$m['title']}" . ($m['best_score'] !== null ? " with a best quiz score of {$m['best_score']}%." : '.') .
-                ($next ? " Next up: Module {$next['module_num']}. Keep the momentum going." : ''),
+            notify($userId, $type, module_label($m['num']) . " complete!",
+                "Brilliant work. You have completed " . module_label($m['num']) . ": {$m['title']}" . ($m['best_score'] !== null ? " with a best quiz score of {$m['best_score']}%." : '.') .
+                ($next ? " Next up: " . module_label($next['module_num']) . ". Keep the momentum going." : ''),
                 'Continue learning', '/portal');
-            log_activity($userId, 'module.completed', "Module {$m['num']}");
+            log_activity($userId, 'module.completed', module_label($m['num']));
         }
     }
     if ($st['summary']['complete']) {

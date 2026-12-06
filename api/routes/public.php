@@ -89,6 +89,11 @@ route('POST', '/contact', function () {
         'name' => $name, 'email' => $email, 'phone' => s($in['phone'] ?? '', 30), 'topic' => s($in['topic'] ?? 'General', 80),
         'message' => $msg, 'ip' => client_ip(), 'created_at' => now(),
     ]);
+    // Building Your Practice: marketing enquiries also go straight to Jeenius Marketing
+    if (str_starts_with(s($in['topic'] ?? '', 80), 'Jeenius Marketing')) {
+        $jm = (string)setting('marketing_enquiry_email', 'muhammed@jeeniusmarketing.com');
+        if (valid_email($jm)) send_mail($jm, 'TCA student: practice marketing enquiry', email_html('Practice marketing enquiry', '<p><b>' . e($name) . '</b> (' . e($email) . ', ' . e($in['phone'] ?? '') . ')</p><p>' . nl2br(e($msg)) . '</p>'));
+    }
     notify_admin('New enquiry: ' . s($in['topic'] ?? 'General', 80), '<p><b>' . e($name) . '</b> (' . e($email) . ', ' . e($in['phone'] ?? '') . ')</p><p>' . nl2br(e($msg)) . '</p>');
     json_out(['ok' => true], 201);
 });

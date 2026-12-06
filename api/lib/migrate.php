@@ -1,0 +1,63 @@
+<?php
+declare(strict_types=1);
+
+/*
+ * One-off content updates for a live database, applied once on the first API request after a deploy.
+ * They change course content in place, so student progress and quiz results are kept.
+ */
+function run_migrations(): void
+{
+    $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
+    if ($rev >= 2) return;
+    if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
+    try {
+        $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
+        if ($rev < 2) { migrate_curriculum_v2(); $rev = 2; }
+        q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
+    } finally {
+        val('SELECT RELEASE_LOCK("tca_migrate")');
+    }
+}
+
+/** Introduction + Modules 1 to 8: renames and renumbers the existing modules and adds Building Your Practice. */
+function migrate_curriculum_v2(): void
+{
+    $cur = json_decode((string)file_get_contents(__DIR__ . '/../install/curriculum.json'), true);
+    $cid = (int)val('SELECT id FROM courses WHERE slug = ?', [$cur['course']['slug']]);
+    if (!$cid) return;
+    $mods = rows('SELECT id, title, sort FROM modules WHERE course_id = ? ORDER BY sort, id', [$cid]);
+    // Only the original eight-module layout is converted
+    if (count($mods) !== 8 || $mods[0]['title'] !== 'System Initialise') return;
+    db()->beginTransaction();
+    try {
+        foreach ($cur['modules'] as $i => $m) {
+            $db = $mods[$i] ?? null;
+            if ($db) {
+                update('modules', ['num' => $m['num'], 'title' => $m['title'], 'tag' => $m['tag'], 'icon' => $m['icon'], 'summary' => $m['summary']], 'id = ?', [$db['id']]);
+                // Only targeted text fixes, so anything edited in the admin is kept
+                q('UPDATE lessons SET notes = REPLACE(notes, "Module 7", "Module 6") WHERE module_id = ?', [$db['id']]);
+                q('UPDATE lesson_videos v JOIN lessons l ON l.id = v.lesson_id SET v.title = REPLACE(REPLACE(v.title, "Module 7", "Module 6"), "Protocol 04 narrated presentation", "Narrated presentation") WHERE l.module_id = ?', [$db['id']]);
+                $first = (int)val('SELECT id FROM lessons WHERE module_id = ? ORDER BY sort, id LIMIT 1', [$db['id']]);
+                foreach ($m['lessons'][0]['resources'] ?? [] as $k => $r) {
+                    if ($first && str_starts_with($r['url'], '/') && !val('SELECT COUNT(*) FROM lesson_resources WHERE lesson_id = ? AND url = ?', [$first, $r['url']])) {
+                        q('UPDATE lesson_resources SET sort = sort + 1 WHERE lesson_id = ?', [$first]);
+                        insert('lesson_resources', ['lesson_id' => $first, 'title' => $r['title'], 'url' => $r['url'], 'sort' => 0]);
+                    }
+                }
+            } else {
+                $mid = insert('modules', ['course_id' => $cid, 'num' => $m['num'], 'sort' => $i, 'title' => $m['title'], 'tag' => $m['tag'], 'icon' => $m['icon'], 'summary' => $m['summary']]);
+                foreach ($m['lessons'] as $li => $l) {
+                    $vids = $l['videos'] ?? [];
+                    $lid = insert('lessons', ['module_id' => $mid, 'sort' => $li, 'title' => $l['title'], 'minutes' => $l['minutes'], 'notes' => $l['notes'], 'video_url' => $vids[0]['url'] ?? '']);
+                    foreach ($vids as $vi => $v) insert('lesson_videos', ['lesson_id' => $lid, 'title' => $v['title'], 'url' => $v['url'], 'sort' => $vi]);
+                    foreach ($l['resources'] ?? [] as $ri => $r) insert('lesson_resources', ['lesson_id' => $lid, 'title' => $r['title'], 'url' => $r['url'], 'sort' => $ri]);
+                }
+                foreach ($m['quiz'] as $qi => $qq) insert('quiz_questions', ['module_id' => $mid, 'sort' => $qi, 'question' => $qq['q'], 'options' => json_encode($qq['options'], JSON_UNESCAPED_UNICODE), 'answer' => $qq['answer']]);
+            }
+        }
+        db()->commit();
+    } catch (Throwable $e) {
+        db()->rollBack();
+        throw $e;
+    }
+}
