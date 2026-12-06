@@ -14,7 +14,7 @@ function email_html(string $title, string $body, ?string $ctaText = null, ?strin
 <tr><td style="background:#050f2b;padding:26px 32px;border-bottom:3px solid #22deff"><img src="' . e($logo) . '" width="52" alt="TCA" style="border-radius:6px;vertical-align:middle"> <span style="color:#fff;font-size:18px;vertical-align:middle;margin-left:10px">The Cupping Academy</span></td></tr>
 <tr><td style="padding:34px 32px 10px"><h1 style="font-size:26px;line-height:1.2;margin:0 0 16px;color:#0a1f4a">' . e($title) . '</h1>
 <div style="font-size:15px;line-height:1.7;color:#46506a">' . $body . '</div>' . $cta . '</td></tr>
-<tr><td style="padding:24px 32px 30px;font-size:12px;color:#8a93a8;line-height:1.6">The Cupping Academy · Gauteng, South Africa · +27 84 084 5110<br>
+<tr><td style="padding:24px 32px 30px;font-size:12px;color:#8a93a8;line-height:1.6">The Cupping Academy · Gauteng, South Africa · +27 84 084 5110 · WhatsApp +27 69 049 5505<br>
 You receive learning emails because you have a student account. <a href="' . e(app_url('/portal/profile')) . '" style="color:#1849b0">Manage email preferences</a>.</td></tr>
 </table></td></tr></table></body></html>';
 }

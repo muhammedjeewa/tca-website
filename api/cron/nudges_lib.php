@@ -29,7 +29,7 @@ function run_nudges(): int
         [$title, $body] = [
             1 => ['Your next lesson is waiting', "You are {$next['progress']}% through the programme. Pick up where you left off with $step. Even 15 minutes today makes a difference."],
             2 => ['Keep your momentum going', "It has been a week since your last lesson. Your progress is saved and $step is ready for you. Small, steady steps build real skill."],
-            3 => ['We miss you at The Cupping Academy', "It has been a while! Your place in the programme is still here, and you are {$next['progress']}% of the way. Need help or a study plan? Reply to this email or WhatsApp us on +27 84 084 5110."],
+            3 => ['We miss you at The Cupping Academy', "It has been a while! Your place in the programme is still here, and you are {$next['progress']}% of the way. Need help or a study plan? Reply to this email or WhatsApp us on +27 69 049 5505."],
         ][$target];
         notify((int)$e['user_id'], "nudge_l$target", $title, $body, 'Continue learning', '/portal');
         update('enrolments', ['nudge_level' => $target, 'last_nudge_at' => now()], 'id = ?', [$e['id']]);
@@ -41,7 +41,7 @@ function run_nudges(): int
         WHERE e.status = "pending_payment" AND e.created_at <= ? AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.user_id = e.user_id AND n.type = CONCAT("nudge_unpaid_", e.id))',
         [date('Y-m-d H:i:s', time() - $unpaid * 86400)]) as $e) {
         notify((int)$e['user_id'], 'nudge_unpaid_' . $e['id'], 'Your place is reserved',
-            "Your enrolment ({$e['number']}, R" . number_format((float)$e['total'], 2) . ") is waiting for payment. Once it is confirmed, Module 01 unlocks immediately. Questions? WhatsApp us on +27 84 084 5110.",
+            "Your enrolment ({$e['number']}, R" . number_format((float)$e['total'], 2) . ") is waiting for payment. Once it is confirmed, your course unlocks immediately. Questions? WhatsApp us on +27 69 049 5505.",
             'Open my portal', '/portal', true);
         $sent++;
     }

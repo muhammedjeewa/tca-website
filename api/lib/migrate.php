@@ -8,12 +8,13 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 3) return;
+    if ($rev >= 4) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
         if ($rev < 2) { migrate_curriculum_v2(); $rev = 2; }
         if ($rev < 3) { migrate_curriculum_v3(); $rev = 3; }
+        if ($rev < 4) { migrate_curriculum_v4(); $rev = 4; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -72,4 +73,19 @@ function migrate_curriculum_v3(): void
     foreach (rows('SELECT id, notes FROM lessons WHERE module_id = ? ORDER BY sort, id LIMIT 2', [$mid]) as $l) {
         if (!str_starts_with((string)$l['notes'], 'Please note:')) update('lessons', ['notes' => $note . "\n\n" . $l['notes']], 'id = ?', [$l['id']]);
     }
+}
+
+/** The Introduction becomes Module 1 and every module moves up one; the Protocol 2 note comes off. */
+function migrate_curriculum_v4(): void
+{
+    foreach (rows('SELECT DISTINCT course_id FROM modules WHERE num = "00"') as $c) {
+        $mods = rows('SELECT id FROM modules WHERE course_id = ? ORDER BY sort, id', [$c['course_id']]);
+        foreach ($mods as $i => $m) update('modules', ['num' => sprintf('%02d', $i + 1)], 'id = ?', [$m['id']]);
+        foreach ($mods as $m) {
+            q('UPDATE lessons SET notes = REPLACE(notes, "of Module 6.", "of Module 7.") WHERE module_id = ?', [$m['id']]);
+            q('UPDATE lesson_videos v JOIN lessons l ON l.id = v.lesson_id SET v.title = REPLACE(v.title, "Module 6 slides", "Module 7 slides") WHERE l.module_id = ?', [$m['id']]);
+        }
+    }
+    $note = 'Please note: excuse the error in the videos for this module. The video says "Protocol 2", but this is Protocol 1.' . "\n\n";
+    q('UPDATE lessons SET notes = SUBSTRING(notes, ?) WHERE notes LIKE ?', [mb_strlen($note) + 1, 'Please note: excuse the error in the videos%']);
 }

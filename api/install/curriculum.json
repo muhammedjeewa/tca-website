@@ -9,7 +9,7 @@
   },
   "modules": [
     {
-      "num": "00",
+      "num": "01",
       "title": "Welcome to the TCA Course",
       "tag": "Introduction",
       "icon": "compass",
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "num": "01",
+      "num": "02",
       "title": "Your Professional Arsenal",
       "tag": "Equipment",
       "icon": "cup",
@@ -159,7 +159,7 @@
         {
           "title": "A surgeon never picks up the wrong tool",
           "minutes": 5,
-          "notes": "Please note: excuse the error in the videos for this module. The video says \"Protocol 2\", but this is Protocol 1.\n\nEvery instrument has a specific function, and every function has a specific context. Knowing the difference before you touch a client is what separates a technician from a practitioner.\n\nIn this protocol you build your complete toolkit and learn where each tool belongs, and where it does not.",
+          "notes": "Every instrument has a specific function, and every function has a specific context. Knowing the difference before you touch a client is what separates a technician from a practitioner.\n\nIn this protocol you build your complete toolkit and learn where each tool belongs, and where it does not.",
           "videos": [
             {
               "title": "Narrated slide presentation",
@@ -176,7 +176,7 @@
         {
           "title": "The manual pump: how TCA creates suction",
           "minutes": 40,
-          "notes": "Please note: excuse the error in the videos for this module. The video says \"Protocol 2\", but this is Protocol 1.\n\nFire has answered the question of suction for thousands of years. The Cupping Academy uses a manual handheld pump: one stroke at a time, full control at every stage.\n\nFour clinical advantages:\n- Incremental suction: build pressure stroke by stroke and stop at exactly the right level for this client and this body part.\n- Mid-session adjustment: increase or release pressure through the valve without removing the cup.\n- No fire required: no flame risk and no fixed suction on placement.\n- Instant valve release: the cup is off in under one second.\n\nPre-session pump check, every session:\n- 3-stroke seal test: the cup must hold suction for at least 60 seconds.\n- Nozzle inspection: clean, undamaged and a snug fit in the valve.\n- Alcohol wipe on the nozzle before each session.\n- If suction drops, the valve seal is worn. Replace the cup before the session.",
+          "notes": "Fire has answered the question of suction for thousands of years. The Cupping Academy uses a manual handheld pump: one stroke at a time, full control at every stage.\n\nFour clinical advantages:\n- Incremental suction: build pressure stroke by stroke and stop at exactly the right level for this client and this body part.\n- Mid-session adjustment: increase or release pressure through the valve without removing the cup.\n- No fire required: no flame risk and no fixed suction on placement.\n- Instant valve release: the cup is off in under one second.\n\nPre-session pump check, every session:\n- 3-stroke seal test: the cup must hold suction for at least 60 seconds.\n- Nozzle inspection: clean, undamaged and a snug fit in the valve.\n- Alcohol wipe on the nozzle before each session.\n- If suction drops, the valve seal is worn. Replace the cup before the session.",
           "videos": [
             {
               "title": "Part 1",
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "num": "02",
+      "num": "03",
       "title": "Protocol Integrity",
       "tag": "Safety",
       "icon": "shield",
@@ -630,7 +630,7 @@
       ]
     },
     {
-      "num": "03",
+      "num": "04",
       "title": "Inside the Operating System",
       "tag": "Science",
       "icon": "flask",
@@ -807,7 +807,7 @@
       ]
     },
     {
-      "num": "04",
+      "num": "05",
       "title": "The Ancient Grid",
       "tag": "Meridians",
       "icon": "leaf",
@@ -925,7 +925,7 @@
       ]
     },
     {
-      "num": "05",
+      "num": "06",
       "title": "Hardware Architecture",
       "tag": "Anatomy",
       "icon": "body",
@@ -1059,7 +1059,7 @@
       ]
     },
     {
-      "num": "06",
+      "num": "07",
       "title": "The Full Hijama Protocol",
       "tag": "Procedures",
       "icon": "target",
@@ -1068,14 +1068,14 @@
         {
           "title": "Session overview",
           "minutes": 15,
-          "notes": "Watch part 1 of Module 6. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+          "notes": "Watch part 1 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
           "videos": [
             {
               "title": "Session overview",
               "url": "https://drive.google.com/file/d/10fQdKDpvV90uuQuHVz5LmCBjde5g6E6M/preview"
             },
             {
-              "title": "Module 6 slides",
+              "title": "Module 7 slides",
               "url": "https://drive.google.com/file/d/1NOSfXS1Rvm5LDjgHLOhGs_Kkr6v-UlZD/preview"
             }
           ],
@@ -1089,7 +1089,7 @@
         {
           "title": "Equipment set-up",
           "minutes": 6,
-          "notes": "Watch part 2 of Module 6. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+          "notes": "Watch part 2 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
           "videos": [
             {
               "title": "Equipment set-up",
@@ -1101,7 +1101,7 @@
         {
           "title": "Neck harmony",
           "minutes": 10,
-          "notes": "Watch part 3 of Module 6. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+          "notes": "Watch part 3 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
           "videos": [
             {
               "title": "Neck harmony",
@@ -1113,7 +1113,7 @@
         {
           "title": "PPE on",
           "minutes": 8,
-          "notes": "Watch part 4 of Module 6. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+          "notes": "Watch part 4 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
           "videos": [
             {
               "title": "PPE on",
@@ -1125,7 +1125,7 @@
         {
           "title": "Closing the session",
           "minutes": 12,
-          "notes": "Watch part 5 of Module 6. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
+          "notes": "Watch part 5 of Module 7. Written notes for this part will be added by the academy.\n\nTip: pause the video and write down the key points in your study journal as you go.",
           "videos": [
             {
               "title": "Close",
@@ -1169,7 +1169,7 @@
       ]
     },
     {
-      "num": "07",
+      "num": "08",
       "title": "Precision Targeting & the Precision Incision",
       "tag": "Targeting",
       "icon": "clipboard",
@@ -1241,7 +1241,7 @@
       ]
     },
     {
-      "num": "08",
+      "num": "09",
       "title": "Building Your Practice",
       "tag": "Marketing",
       "icon": "rocket",
