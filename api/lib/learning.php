@@ -307,22 +307,27 @@ function enrol_user(array $u, array $course, bool $markPaid = false, ?int $byUse
 }
 
 /**
- * A lesson's videos labelled "Module 1 - Video 3", counted in order through the whole module,
- * so every video in a module has its own number.
+ * Every video in a lesson's module, in order, labelled "Module 1 - Video 3" and tagged with its lesson,
+ * so a student can see and play the whole module's videos from any lesson.
  */
-function numbered_videos(array $l): array
+function module_videos(array $l): array
 {
-    $before = 0;
-    foreach (rows('SELECT id, video_url FROM lessons WHERE module_id = ? AND (sort < ? OR (sort = ? AND id < ?)) ORDER BY sort, id', [$l['module_id'], $l['sort'], $l['sort'], $l['id']]) as $p) {
-        $before += count(lesson_videos((int)$p['id'], (string)$p['video_url']));
-    }
     $label = module_label($l['module_num']);
     $out = [];
-    foreach (lesson_videos((int)$l['id'], (string)$l['video_url']) as $i => $v) {
-        $v['title'] = $label . ' - Video ' . ($before + $i + 1);
-        $out[] = $v;
+    $n = 0;
+    foreach (rows('SELECT id, title, video_url FROM lessons WHERE module_id = ? ORDER BY sort, id', [$l['module_id']]) as $les) {
+        foreach (lesson_videos((int)$les['id'], (string)$les['video_url']) as $v) {
+            $n++;
+            $out[] = ['id' => (int)$v['id'], 'title' => $label . ' - Video ' . $n, 'url' => $v['url'], 'lesson_id' => (int)$les['id'], 'lesson_title' => $les['title']];
+        }
     }
     return $out;
+}
+
+/** The lesson's own videos, with their module-wide labels. */
+function numbered_videos(array $l): array
+{
+    return array_values(array_filter(module_videos($l), fn($v) => $v['lesson_id'] === (int)$l['id']));
 }
 
 /** All video parts of a lesson; falls back to the single legacy video_url. */

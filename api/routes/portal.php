@@ -91,6 +91,7 @@ route('GET', '/portal/lesson/:id', function ($p) {
     json_out([
         'lesson' => ['id' => (int)$l['id'], 'title' => $l['title'], 'minutes' => (int)$l['minutes'], 'notes' => $l['notes'], 'video_url' => $l['video_url'], 'completed' => $done, 'module_num' => $l['module_num'], 'module_title' => $l['module_title']],
         'videos' => numbered_videos($l),
+        'module_videos' => module_videos($l),
         'resources' => rows('SELECT id, title, url FROM lesson_resources WHERE lesson_id = ? ORDER BY sort, id', [$l['id']]),
     ]);
 });
