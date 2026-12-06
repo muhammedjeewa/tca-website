@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 8) return;
+    if ($rev >= 9) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -19,6 +19,7 @@ function run_migrations(): void
         if ($rev < 6) { migrate_curriculum_v6(); $rev = 6; }
         if ($rev < 7) { migrate_curriculum_v7(); $rev = 7; }
         if ($rev < 8) { migrate_curriculum_v8(); $rev = 8; }
+        if ($rev < 9) { migrate_curriculum_v9(); $rev = 9; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -151,6 +152,12 @@ function migrate_curriculum_v7(): void
 function migrate_curriculum_v8(): void
 {
     sync_module_content(['Inside the Operating System', 'The Ancient Grid', 'Hardware Architecture', 'The Full Hijama Protocol', 'Precision Targeting & the Precision Incision', 'TCA 11 Step Process']);
+}
+
+function migrate_curriculum_v9(): void
+{
+    // Keep only the module manual PDFs; remove the older Drive-hosted PDFs.
+    q("DELETE FROM lesson_resources WHERE url LIKE 'https://drive.google.com/%' AND title LIKE '%(PDF)%'");
 }
 
 function sync_module_order(): void

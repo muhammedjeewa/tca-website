@@ -327,12 +327,7 @@
               "url": "https://drive.google.com/file/d/1Un0BVdewYZY095IXmZVwGJeTVkpGKTVw/preview"
             }
           ],
-          "resources": [
-            {
-              "title": "TCA Equipment Checklist (PDF)",
-              "url": "https://drive.google.com/file/d/1IFNoYAG7PsN4MFWhvhoQBcgOf1ytxS9U/view"
-            }
-          ]
+          "resources": []
         }
       ],
       "quiz": [
@@ -967,10 +962,6 @@
             {
               "title": "The Ancient Grid: module manual (PDF)",
               "url": "/downloads/module-5-the-ancient-grid.pdf"
-            },
-            {
-              "title": "Chinese Medicine & Meridian System (PDF)",
-              "url": "https://drive.google.com/file/d/1iaBS4ZiFkldKvhCQhjeLVo7Z1UG2ear1/view"
             }
           ]
         },
@@ -1175,10 +1166,6 @@
             {
               "title": "Hardware Architecture: module manual (PDF)",
               "url": "/downloads/module-6-hardware-architecture.pdf"
-            },
-            {
-              "title": "Anatomy for Cupping Practitioners (PDF)",
-              "url": "https://drive.google.com/file/d/1P1a8ZPURyZJ4huM0OWSyyoVEhK2hdRbx/view"
             }
           ]
         },
@@ -1371,10 +1358,6 @@
             {
               "title": "The Full Hijama Protocol: module manual (PDF)",
               "url": "/downloads/module-7-the-full-hijama-protocol.pdf"
-            },
-            {
-              "title": "Cupping Points & Procedures (PDF)",
-              "url": "https://drive.google.com/file/d/1PwrfjMrvsPHN5XjV2_MBbP2dB_MEL1-5/view"
             }
           ]
         },
@@ -1551,10 +1534,6 @@
             {
               "title": "Precision Targeting & the Precision Incision: module manual (PDF)",
               "url": "/downloads/module-8-precision-targeting.pdf"
-            },
-            {
-              "title": "TCA Equipment Checklist (PDF)",
-              "url": "https://drive.google.com/file/d/1IFNoYAG7PsN4MFWhvhoQBcgOf1ytxS9U/view"
             }
           ]
         },
