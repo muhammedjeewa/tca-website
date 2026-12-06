@@ -90,7 +90,7 @@ route('GET', '/portal/lesson/:id', function ($p) {
     q('INSERT INTO lesson_views (user_id, lesson_id, viewed_at) VALUES (?, ?, ?)', [$u['id'], $l['id'], now()]);
     json_out([
         'lesson' => ['id' => (int)$l['id'], 'title' => $l['title'], 'minutes' => (int)$l['minutes'], 'notes' => $l['notes'], 'video_url' => $l['video_url'], 'completed' => $done, 'module_num' => $l['module_num'], 'module_title' => $l['module_title']],
-        'videos' => lesson_videos((int)$l['id'], $l['video_url']),
+        'videos' => numbered_videos($l),
         'resources' => rows('SELECT id, title, url FROM lesson_resources WHERE lesson_id = ? ORDER BY sort, id', [$l['id']]),
     ]);
 });

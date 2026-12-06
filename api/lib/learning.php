@@ -299,11 +299,30 @@ function enrol_user(array $u, array $course, bool $markPaid = false, ?int $byUse
     } else {
         notify($u['id'], 'enrolment_pending', 'Your enrolment is reserved',
             "Thank you for enrolling in the {$course['title']}. Your order number is {$order['number']} (R" . number_format((float)$order['total'], 2) . "). " .
-            (paystack_enabled() ? 'Complete your payment to unlock Module 01.' : 'The academy will contact you with secure payment details and unlock Module 01 as soon as payment is confirmed.'),
+            (paystack_enabled() ? 'Complete your payment to unlock your course.' : 'The academy will contact you with secure payment details and unlock your course as soon as payment is confirmed.'),
             'Open my portal', '/portal', true);
         notify_admin("New enrolment · {$order['number']}", '<p>' . e($u['first_name'] . ' ' . $u['last_name']) . ' (' . e($u['email']) . ') enrolled in ' . e($course['title']) . '. Awaiting payment.</p>');
     }
     return enrolment_for($u['id'], (int)$course['id']);
+}
+
+/**
+ * A lesson's videos labelled "Module 1 - Video 3", counted in order through the whole module,
+ * so every video in a module has its own number.
+ */
+function numbered_videos(array $l): array
+{
+    $before = 0;
+    foreach (rows('SELECT id, video_url FROM lessons WHERE module_id = ? AND (sort < ? OR (sort = ? AND id < ?)) ORDER BY sort, id', [$l['module_id'], $l['sort'], $l['sort'], $l['id']]) as $p) {
+        $before += count(lesson_videos((int)$p['id'], (string)$p['video_url']));
+    }
+    $label = module_label($l['module_num']);
+    $out = [];
+    foreach (lesson_videos((int)$l['id'], (string)$l['video_url']) as $i => $v) {
+        $v['title'] = $label . ' - Video ' . ($before + $i + 1);
+        $out[] = $v;
+    }
+    return $out;
 }
 
 /** All video parts of a lesson; falls back to the single legacy video_url. */

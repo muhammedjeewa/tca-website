@@ -8,11 +8,12 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 2) return;
+    if ($rev >= 3) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
         if ($rev < 2) { migrate_curriculum_v2(); $rev = 2; }
+        if ($rev < 3) { migrate_curriculum_v3(); $rev = 3; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -59,5 +60,16 @@ function migrate_curriculum_v2(): void
     } catch (Throwable $e) {
         db()->rollBack();
         throw $e;
+    }
+}
+
+/** Module 1's videos were recorded as "Protocol 2": a note on its first two lessons says so. */
+function migrate_curriculum_v3(): void
+{
+    $note = 'Please note: excuse the error in the videos for this module. The video says "Protocol 2", but this is Protocol 1.';
+    $mid = (int)val('SELECT id FROM modules WHERE title = "Your Professional Arsenal" ORDER BY id LIMIT 1');
+    if (!$mid) return;
+    foreach (rows('SELECT id, notes FROM lessons WHERE module_id = ? ORDER BY sort, id LIMIT 2', [$mid]) as $l) {
+        if (!str_starts_with((string)$l['notes'], 'Please note:')) update('lessons', ['notes' => $note . "\n\n" . $l['notes']], 'id = ?', [$l['id']]);
     }
 }
