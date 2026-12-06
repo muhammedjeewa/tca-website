@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 6) return;
+    if ($rev >= 7) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -17,6 +17,7 @@ function run_migrations(): void
         if ($rev < 4) { migrate_curriculum_v4(); $rev = 4; }
         if ($rev < 5) { migrate_curriculum_v5(); $rev = 5; }
         if ($rev < 6) { migrate_curriculum_v6(); $rev = 6; }
+        if ($rev < 7) { migrate_curriculum_v7(); $rev = 7; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -133,4 +134,44 @@ function migrate_curriculum_v6(): void
     $slides = '%1a7bH7voN4MV8ly3LD0D3ThIhiqkyU50s%';
     q('DELETE v FROM lesson_videos v JOIN lessons l ON l.id = v.lesson_id WHERE l.module_id = ? AND v.url LIKE ?', [$mid, $slides]);
     q('UPDATE lessons SET video_url = "" WHERE module_id = ? AND video_url LIKE ?', [$mid, $slides]);
+}
+
+/** Adds Module 9, TCA 11 Step Process, and moves Building Your Practice to Module 10. */
+function migrate_curriculum_v7(): void
+{
+    sync_module_order();
+    q('UPDATE products SET short = REPLACE(short, "eight-module", "ten-module"), features = REPLACE(features, "8 modules, 40+ lessons", "10 modules, 50+ lessons")');
+}
+
+/**
+ * Matches the live modules to curriculum.json by title: adds any module that is missing (with its
+ * lessons and quiz) and sets every module's number and order. Existing lessons and progress are kept.
+ */
+function sync_module_order(): void
+{
+    $cur = json_decode((string)file_get_contents(__DIR__ . '/../install/curriculum.json'), true);
+    $cid = (int)val('SELECT id FROM courses WHERE slug = ?', [$cur['course']['slug']]);
+    if (!$cid) return;
+    db()->beginTransaction();
+    try {
+        foreach ($cur['modules'] as $i => $m) {
+            $mid = (int)val('SELECT id FROM modules WHERE course_id = ? AND title = ? ORDER BY id LIMIT 1', [$cid, $m['title']]);
+            if ($mid) {
+                update('modules', ['num' => $m['num'], 'sort' => $i], 'id = ?', [$mid]);
+                continue;
+            }
+            $mid = insert('modules', ['course_id' => $cid, 'num' => $m['num'], 'sort' => $i, 'title' => $m['title'], 'tag' => $m['tag'], 'icon' => $m['icon'], 'summary' => $m['summary']]);
+            foreach ($m['lessons'] as $li => $l) {
+                $vids = $l['videos'] ?? [];
+                $lid = insert('lessons', ['module_id' => $mid, 'sort' => $li, 'title' => $l['title'], 'minutes' => $l['minutes'], 'notes' => $l['notes'], 'video_url' => $vids[0]['url'] ?? '']);
+                foreach ($vids as $vi => $v) insert('lesson_videos', ['lesson_id' => $lid, 'title' => $v['title'], 'url' => $v['url'], 'sort' => $vi]);
+                foreach ($l['resources'] ?? [] as $ri => $r) insert('lesson_resources', ['lesson_id' => $lid, 'title' => $r['title'], 'url' => $r['url'], 'sort' => $ri]);
+            }
+            foreach ($m['quiz'] as $qi => $qq) insert('quiz_questions', ['module_id' => $mid, 'sort' => $qi, 'question' => $qq['q'], 'options' => json_encode($qq['options'], JSON_UNESCAPED_UNICODE), 'answer' => $qq['answer']]);
+        }
+        db()->commit();
+    } catch (Throwable $e) {
+        db()->rollBack();
+        throw $e;
+    }
 }
