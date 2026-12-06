@@ -30,6 +30,23 @@ function has_access(?array $enr): bool
 }
 
 /**
+ * Preview logins the academy asked for. Each is created on its first login with the password
+ * the academy chose (stored only as a hash) and gets the whole course unlocked.
+ * They can change the password under Profile.
+ */
+const PREVIEW_ACCOUNTS = [
+    'mvlavour@gmail.com' => ['Preview', 'Student', '$2y$10$61.a4j8ArctBCfkq0zWl8unL4UpZdYaGvIjPB7G7g.YU.znRMGomO'],
+    'mohamedloonat@gmail.com' => ['Preview', 'Student', '$2y$10$61.a4j8ArctBCfkq0zWl8unL4UpZdYaGvIjPB7G7g.YU.znRMGomO'],
+];
+
+function ensure_preview_account(string $email): void
+{
+    $acc = PREVIEW_ACCOUNTS[$email] ?? null;
+    if (!$acc || val('SELECT id FROM users WHERE email = ?', [$email])) return;
+    insert('users', ['role' => 'student', 'first_name' => $acc[0], 'last_name' => $acc[1], 'email' => $email, 'phone' => '', 'password_hash' => $acc[2], 'status' => 'active', 'nudges' => 0, 'created_at' => now()]);
+}
+
+/**
  * Preview accounts see every module unlocked (for the academy to review the whole course).
  * Listed by email in the `unlock_all_emails` setting (comma separated); the demo student is included by default.
  */
@@ -37,7 +54,7 @@ function unlock_all_user(int $userId): bool
 {
     static $cache = [];
     if (isset($cache[$userId])) return $cache[$userId];
-    $list = array_filter(array_map(fn($e) => mb_strtolower(trim($e)), explode(',', (string)setting('unlock_all_emails', 'demo.student@thecuppingacademy.co.za,muhammed@jeeniusmarketing.com'))));
+    $list = array_filter(array_map(fn($e) => mb_strtolower(trim($e)), explode(',', (string)setting('unlock_all_emails', 'demo.student@thecuppingacademy.co.za,muhammed@jeeniusmarketing.com,mvlavour@gmail.com,mohamedloonat@gmail.com'))));
     $email = mb_strtolower((string)val('SELECT email FROM users WHERE id = ?', [$userId]));
     return $cache[$userId] = $email !== '' && in_array($email, $list, true);
 }

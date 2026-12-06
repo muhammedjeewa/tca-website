@@ -42,6 +42,7 @@ route('POST', '/auth/login', function () {
         log_activity(null, 'auth.throttled', "$email from $ip");
         fail('Too many login attempts. Please wait 15 minutes and try again.', 429);
     }
+    ensure_preview_account($email);
     $u = row('SELECT * FROM users WHERE email = ?', [$email]);
     // Constant-ish time: always verify against a hash
     $hash = $u['password_hash'] ?? password_hash(bin2hex(random_bytes(8)), PASSWORD_DEFAULT);
