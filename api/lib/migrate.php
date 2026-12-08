@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 10) return;
+    if ($rev >= 11) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -21,6 +21,7 @@ function run_migrations(): void
         if ($rev < 8) { migrate_curriculum_v8(); $rev = 8; }
         if ($rev < 9) { migrate_curriculum_v9(); $rev = 9; }
         if ($rev < 10) { exam_install(); $rev = 10; }
+        if ($rev < 11) { sync_lesson_videos(); $rev = 11; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -159,6 +160,30 @@ function migrate_curriculum_v9(): void
 {
     // Keep only the module manual PDFs; remove the older Drive-hosted PDFs.
     q("DELETE FROM lesson_resources WHERE url LIKE 'https://drive.google.com/%' AND title LIKE '%(PDF)%'");
+}
+
+/** Replaces every lesson's videos with the ones in curriculum.json (matched by module title and lesson order). */
+function sync_lesson_videos(): void
+{
+    $cur = json_decode((string)file_get_contents(__DIR__ . '/../install/curriculum.json'), true);
+    foreach ($cur['modules'] as $jm) {
+        $mid = val('SELECT id FROM modules WHERE title = ? ORDER BY id LIMIT 1', [$jm['title']]);
+        if (!$mid) continue;
+        $lessons = rows('SELECT id FROM lessons WHERE module_id = ? ORDER BY sort, id', [$mid]);
+        foreach ($jm['lessons'] as $li => $jl) {
+            if (!isset($lessons[$li])) continue;
+            $lid = (int)$lessons[$li]['id'];
+            $vids = $jl['videos'] ?? [];
+            q('DELETE FROM lesson_videos WHERE lesson_id = ?', [$lid]);
+            foreach ($vids as $vi => $v) insert('lesson_videos', ['lesson_id' => $lid, 'title' => $v['title'], 'url' => $v['url'], 'sort' => $vi]);
+            q('UPDATE lessons SET video_url = ? WHERE id = ?', [$vids[0]['url'] ?? '', $lid]);
+            foreach (($jl['resources'] ?? []) as $ri => $r) {
+                if (!val('SELECT 1 FROM lesson_resources WHERE lesson_id = ? AND url = ?', [$lid, $r['url']])) {
+                    insert('lesson_resources', ['lesson_id' => $lid, 'title' => $r['title'], 'url' => $r['url'], 'sort' => 10 + $ri]);
+                }
+            }
+        }
+    }
 }
 
 function sync_module_order(): void
