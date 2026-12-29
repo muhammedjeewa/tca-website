@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 11) return;
+    if ($rev >= 12) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -22,6 +22,7 @@ function run_migrations(): void
         if ($rev < 9) { migrate_curriculum_v9(); $rev = 9; }
         if ($rev < 10) { exam_install(); $rev = 10; }
         if ($rev < 11) { sync_lesson_videos(); $rev = 11; }
+        if ($rev < 12) { migrate_product_copy_v12(); $rev = 12; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -160,6 +161,12 @@ function migrate_curriculum_v9(): void
 {
     // Keep only the module manual PDFs; remove the older Drive-hosted PDFs.
     q("DELETE FROM lesson_resources WHERE url LIKE 'https://drive.google.com/%' AND title LIKE '%(PDF)%'");
+}
+
+/** The programme's shop description still counted the original eight modules. */
+function migrate_product_copy_v12(): void
+{
+    q('UPDATE products SET description = REPLACE(description, "Eight structured modules", "Ten structured modules") WHERE slug = "cupping-practitioner-programme"');
 }
 
 /** Replaces every lesson's videos with the ones in curriculum.json (matched by module title and lesson order). */
