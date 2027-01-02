@@ -10,9 +10,11 @@ require __DIR__ . '/lib/paystack.php';
 require __DIR__ . '/lib/learning.php';
 require __DIR__ . '/lib/exam.php';
 require __DIR__ . '/lib/migrate.php';
+require __DIR__ . '/lib/shop.php';
 
 send_security_headers();
 try { run_migrations(); } catch (Throwable $e) { error_log('TCA migration failed: ' . $e->getMessage()); }
+try { shop_install(); } catch (Throwable $e) { error_log('TCA shop install failed: ' . $e->getMessage()); }
 
 $routes = [];
 function route(string $method, string $pattern, callable $handler): void
@@ -23,6 +25,7 @@ function route(string $method, string $pattern, callable $handler): void
 
 require __DIR__ . '/routes/auth.php';
 require __DIR__ . '/routes/public.php';
+require __DIR__ . '/routes/library.php';
 require __DIR__ . '/routes/portal.php';
 require __DIR__ . '/routes/exam.php';
 require __DIR__ . '/routes/admin.php';

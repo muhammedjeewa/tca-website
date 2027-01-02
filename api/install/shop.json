@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "digital-library", "name": "TCA Digital Library", "category": "Digital library", "type": "course",
+    "price": 450, "launch_price": null, "launch_limit": null, "stock": null,
+    "short": "PLACEHOLDER: one line on what is in the library.",
+    "description": "PLACEHOLDER: full description of the digital library.",
+    "features": ["Download link by email once payment is confirmed", "No delivery needed"],
+    "image": "/images/cupping-marks-sq.webp", "badge": "", "url": "", "active": 0, "sample": 0, "sort": 10
+  },
+  {
+    "slug": "home-kit", "name": "TCA Home Kit", "category": "Home kit", "type": "physical",
+    "price": 699, "launch_price": 599, "launch_limit": 30, "stock": null,
+    "short": "PLACEHOLDER: one line on what is in the kit.",
+    "description": "PLACEHOLDER: full description of the home kit.",
+    "features": ["Courier across South Africa, or collect in Gauteng"],
+    "image": "/images/cups-placement-sq.webp", "badge": "", "url": "", "active": 0, "sample": 0, "sort": 11
+  }
+]
