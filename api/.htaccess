@@ -4,7 +4,7 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /api/
   # Never serve internals directly
-  RewriteRule ^(lib|routes|install|cron)(/|$) - [F,L]
+  RewriteRule ^(lib|routes|install|cron|library-files)(/|$) - [F,L]
   RewriteRule ^config\.local\.php$ - [F,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^(.*)$ index.php?__route=$1 [QSA,L]

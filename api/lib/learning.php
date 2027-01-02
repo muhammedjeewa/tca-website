@@ -193,33 +193,41 @@ function order_number(): string
 
 /**
  * Creates an order from [slug => qty]. Prices always come from the database.
+ * $expectedTotal is what the shopper saw; if the launch price ran out meanwhile, they are asked to check first.
  * $customer: first_name,last_name,email,phone · $delivery: method,street,unit,suburb,city,province,postal_code
  */
-function create_order(array $items, array $customer, array $delivery, string $notes = '', ?int $userId = null): array
+function create_order(array $items, array $customer, array $delivery, string $notes = '', ?int $userId = null, ?float $expectedTotal = null): array
 {
     if (!$items) fail('Your cart is empty.');
     $lines = [];
     $subtotal = 0.0;
     $physical = false;
-    foreach ($items as $slug => $qty) {
-        $p = row('SELECT * FROM products WHERE slug = ? AND active = 1', [$slug]);
-        if (!$p || $p['type'] === 'external' || $p['price'] === null) fail('One of the items in your cart is no longer available.');
-        $qty = max(1, min(99, (int)$qty));
-        if ($p['stock'] !== null && (int)$p['stock'] < $qty) fail("Only {$p['stock']} of {$p['name']} left in stock.");
-        $lines[] = ['p' => $p, 'qty' => $qty];
-        $subtotal += (float)$p['price'] * $qty;
-        if ($p['type'] === 'physical') $physical = true;
-    }
-    $method = $physical ? (($delivery['method'] ?? 'courier') === 'collect' && setting('collection_enabled', '1') === '1' ? 'collect' : 'courier') : 'digital';
-    if ($method === 'courier') {
-        foreach (['street', 'suburb', 'city', 'province', 'postal_code'] as $k) if (($delivery[$k] ?? '') === '') fail('Please complete your delivery address.');
-        if (!preg_match('/^\d{4}$/', $delivery['postal_code'])) fail('Postal code must be 4 digits.');
-    }
-    $shipping = $method === 'courier' ? ($subtotal >= (float)setting('free_shipping_over', 1500) ? 0.0 : (float)setting('shipping_flat', 120)) : 0.0;
-    $total = round($subtotal + $shipping, 2);
-
+    ksort($items); // same lock order for every order
     db()->beginTransaction();
     try {
+        foreach ($items as $slug => $qty) {
+            // Locked until the order is saved, so two people can't both get the last launch-price unit
+            $p = row('SELECT * FROM products WHERE slug = ? AND active = 1 FOR UPDATE', [$slug]);
+            if (!$p || $p['type'] === 'external' || $p['price'] === null) fail('One of the items in your cart is no longer available.');
+            $qty = max(1, min(99, (int)$qty));
+            if ($p['stock'] !== null && (int)$p['stock'] < $qty) fail("Only {$p['stock']} of {$p['name']} left in stock.");
+            foreach (price_parts($p, $qty) as [$n, $unit]) {
+                $lines[] = ['p' => $p, 'qty' => $n, 'unit' => $unit];
+                $subtotal += $unit * $n;
+            }
+            if ($p['type'] === 'physical') $physical = true;
+        }
+        $method = $physical ? (($delivery['method'] ?? 'courier') === 'collect' && setting('collection_enabled', '1') === '1' ? 'collect' : 'courier') : 'digital';
+        if ($method === 'courier') {
+            foreach (['street', 'suburb', 'city', 'province', 'postal_code'] as $k) if (($delivery[$k] ?? '') === '') fail('Please complete your delivery address.');
+            if (!preg_match('/^\d{4}$/', $delivery['postal_code'])) fail('Postal code must be 4 digits.');
+        }
+        $shipping = $method === 'courier' ? ($subtotal >= (float)setting('free_shipping_over', 1500) ? 0.0 : (float)setting('shipping_flat', 120)) : 0.0;
+        $total = round($subtotal + $shipping, 2);
+        if ($expectedTotal !== null && abs($expectedTotal - $total) > 0.01) {
+            fail('The price has just changed: your total is now R' . number_format($total, 2) . '. Refresh the page to see the new price, then place your order.', 409);
+        }
+
         $number = order_number();
         $id = insert('orders', [
             'number' => $number, 'user_id' => $userId,
@@ -233,7 +241,7 @@ function create_order(array $items, array $customer, array $delivery, string $no
             'status' => 'awaiting_payment', 'created_at' => now(),
         ]);
         foreach ($lines as $l) {
-            insert('order_items', ['order_id' => $id, 'product_id' => $l['p']['id'], 'name' => $l['p']['name'], 'unit_price' => $l['p']['price'], 'qty' => $l['qty']]);
+            insert('order_items', ['order_id' => $id, 'product_id' => $l['p']['id'], 'name' => $l['p']['name'], 'unit_price' => $l['unit'], 'qty' => $l['qty']]);
             if ($l['p']['stock'] !== null) q('UPDATE products SET stock = stock - ? WHERE id = ?', [$l['qty'], $l['p']['id']]);
         }
         db()->commit();
@@ -259,11 +267,17 @@ function mark_order_paid(int $orderId, ?int $byUserId, string $note = ''): void
 {
     $o = row('SELECT * FROM orders WHERE id = ?', [$orderId]);
     if (!$o) return;
-    if (in_array($o['status'], ['awaiting_payment', 'cancelled'], true)) {
+    // The admin order screen sets the status to paid just before calling this, so check paid_at too
+    if (!$o['paid_at'] || in_array($o['status'], ['awaiting_payment', 'cancelled'], true)) {
         $hasPhysical = (bool)val('SELECT 1 FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ? AND p.type = "physical"', [$orderId]);
         update('orders', ['status' => $hasPhysical ? 'paid' : 'delivered', 'paid_at' => now()], 'id = ?', [$orderId]);
         log_activity($byUserId, 'order.paid', $o['number'] . ($note ? " · $note" : ''));
-        send_mail($o['email'], "Payment received · {$o['number']}", email_html('Payment received', order_email($o, 'Hi ' . e($o['first_name']) . ', thank you! We have received your payment.'), 'Visit The Cupping Academy', app_url('/')));
+        $library = order_has_library($orderId) ? app_url(library_path($o['number'])) : null;
+        // Kept on the order so staff can resend it from the admin
+        if ($library) update('orders', ['admin_notes' => trim($o['admin_notes'] . "\nDigital library link: $library")], 'id = ?', [$orderId]);
+        send_mail($o['email'], "Payment received · {$o['number']}", email_html('Payment received',
+            order_email($o, 'Hi ' . e($o['first_name']) . ', thank you! We have received your payment.') . ($library ? '<p>Your digital library is ready. Use the button below to download it, and keep this email so you can come back to it.</p>' : ''),
+            $library ? 'Open my digital library' : 'Visit The Cupping Academy', $library ?? app_url('/')));
     }
     foreach (rows('SELECT id FROM enrolments WHERE order_id = ? AND status = "pending_payment"', [$orderId]) as $en) {
         activate_enrolment((int)$en['id'], $byUserId);

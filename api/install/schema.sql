@@ -107,6 +107,8 @@ CREATE TABLE IF NOT EXISTS products (
   type ENUM('physical','course','external') NOT NULL DEFAULT 'physical',
   course_id INT UNSIGNED NULL,
   price DECIMAL(10,2) NULL,
+  launch_price DECIMAL(10,2) NULL,
+  launch_limit INT UNSIGNED NULL,
   stock INT NULL,
   short VARCHAR(220) NOT NULL DEFAULT '',
   description TEXT,

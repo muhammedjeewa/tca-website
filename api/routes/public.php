@@ -19,14 +19,15 @@ route('GET', '/health', function () {
 });
 
 route('GET', '/products', function () {
-    header('Cache-Control: public, max-age=60');
-    $list = array_map('product_out', rows('SELECT * FROM products WHERE active = 1 AND category <> "exam" ORDER BY sort, id'));
+    header('Cache-Control: no-cache'); // the launch price can change with any order
+    $list = array_map('product_public', rows('SELECT * FROM products WHERE active = 1 AND category <> "exam" ORDER BY sort, id'));
     json_out([
         'products' => $list,
         'settings' => [
             'shipping_flat' => (float)setting('shipping_flat', 120),
             'free_shipping_over' => (float)setting('free_shipping_over', 1500),
             'collection_enabled' => setting('collection_enabled', '1') === '1',
+            'online_payments' => paystack_enabled(),
         ],
     ]);
 });
@@ -53,7 +54,7 @@ route('POST', '/orders', function () {
     }
     if (count($items) > 30) fail('Too many items.');
     $u = current_user();
-    $order = create_order($items, $customer, $delivery, s($in['notes'] ?? '', 1000), $u['id'] ?? null);
+    $order = create_order($items, $customer, $delivery, s($in['notes'] ?? '', 1000), $u['id'] ?? null, is_numeric($in['expected_total'] ?? null) ? (float)$in['expected_total'] : null);
 
     // A logged-in student buying the programme for themselves gets a pending enrolment linked to this order
     if ($u && $u['role'] === 'student') {
@@ -124,6 +125,7 @@ route('GET', '/payments/paystack/callback', function () {
     $dest = '/portal';
     if ($order && !val('SELECT 1 FROM enrolments WHERE order_id = ?', [$order['id']])) $dest = '/order/' . rawurlencode($order['number']);
     if ($order && val('SELECT 1 FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE oi.order_id = ? AND p.slug = ?', [$order['id'], EXAM_RETAKE_SLUG])) $dest = '/portal/exam';
+    if ($order && $order['paid_at'] && order_has_library((int)$order['id'])) $dest = library_path($order['number']);
     header('Location: ' . app_url($dest), true, 302);
     exit;
 });
