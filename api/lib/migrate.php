@@ -8,7 +8,7 @@ declare(strict_types=1);
 function run_migrations(): void
 {
     $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
-    if ($rev >= 12) return;
+    if ($rev >= 13) return;
     if (!val('SELECT GET_LOCK("tca_migrate", 10)')) return;
     try {
         $rev = (int)(val('SELECT v FROM settings WHERE k = "curriculum_rev"') ?: 1);
@@ -23,6 +23,7 @@ function run_migrations(): void
         if ($rev < 10) { exam_install(); $rev = 10; }
         if ($rev < 11) { sync_lesson_videos(); $rev = 11; }
         if ($rev < 12) { migrate_product_copy_v12(); $rev = 12; }
+        if ($rev < 13) { migrate_module8_names_v13(); $rev = 13; }
         q('INSERT INTO settings (k, v) VALUES ("curriculum_rev", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)$rev]);
     } finally {
         val('SELECT RELEASE_LOCK("tca_migrate")');
@@ -167,6 +168,25 @@ function migrate_curriculum_v9(): void
 function migrate_product_copy_v12(): void
 {
     q('UPDATE products SET description = REPLACE(description, "Eight structured modules", "Ten structured modules") WHERE slug = "cupping-practitioner-programme"');
+}
+
+/** Module 8's lessons, notes and summary still carried its old name, New Patient Checklist. */
+function migrate_module8_names_v13(): void
+{
+    $cur = json_decode((string)file_get_contents(__DIR__ . '/../install/curriculum.json'), true);
+    $title = 'Precision Targeting & the Precision Incision';
+    $mid = (int)val('SELECT id FROM modules WHERE title = ? ORDER BY id LIMIT 1', [$title]);
+    if (!$mid) return;
+    foreach ($cur['modules'] as $m) {
+        if ($m['title'] !== $title) continue;
+        // Only the old wording is replaced, so anything edited in the admin area is left alone.
+        q('UPDATE modules SET summary = ? WHERE id = ? AND summary LIKE "%new-patient checklist%"', [$m['summary'], $mid]);
+        foreach ($m['lessons'] as $i => $l) {
+            $n = $i + 1;
+            q('UPDATE lessons SET notes = ? WHERE module_id = ? AND notes LIKE ?', [$l['notes'], $mid, "Watch part $n of the New Patient Checklist module. Written notes for this part will be added%"]);
+            q('UPDATE lessons SET title = ? WHERE module_id = ? AND title = ?', [$l['title'], $mid, "New patient checklist · Part $n"]);
+        }
+    }
 }
 
 /** Replaces every lesson's videos with the ones in curriculum.json (matched by module title and lesson order). */
