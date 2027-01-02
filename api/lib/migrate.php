@@ -172,6 +172,7 @@ function migrate_product_copy_v12(): void
         description = REPLACE(description, "Eight structured modules", "8 structured modules + 2 bonus modules"),
         features = REPLACE(features, "10 modules, 50+ lessons", "8 modules + 2 bonus modules, 50+ lessons")
         WHERE slug = "cupping-practitioner-programme"');
+    q('UPDATE modules SET tag = "Bonus module" WHERE title IN ("TCA 11 Step Process", "Building Your Practice")');
 }
 
 /** Module 8's lessons, notes and summary still carried its old name, New Patient Checklist. */
