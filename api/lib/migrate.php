@@ -164,10 +164,14 @@ function migrate_curriculum_v9(): void
     q("DELETE FROM lesson_resources WHERE url LIKE 'https://drive.google.com/%' AND title LIKE '%(PDF)%'");
 }
 
-/** The programme's shop description still counted the original eight modules. */
+/** The programme is described as 8 modules + 2 bonus modules. Only these phrases change, so admin edits are kept. */
 function migrate_product_copy_v12(): void
 {
-    q('UPDATE products SET description = REPLACE(description, "Eight structured modules", "Ten structured modules") WHERE slug = "cupping-practitioner-programme"');
+    q('UPDATE products SET
+        short = REPLACE(short, "The complete ten-module academy programme with", "The complete academy programme: 8 modules + 2 bonus modules, with"),
+        description = REPLACE(description, "Eight structured modules", "8 structured modules + 2 bonus modules"),
+        features = REPLACE(features, "10 modules, 50+ lessons", "8 modules + 2 bonus modules, 50+ lessons")
+        WHERE slug = "cupping-practitioner-programme"');
 }
 
 /** Module 8's lessons, notes and summary still carried its old name, New Patient Checklist. */
