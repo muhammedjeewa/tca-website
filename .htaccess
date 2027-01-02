@@ -15,6 +15,10 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP_HOST} ^thecuppingacademy\.co\.za$ [NC]
   RewriteRule ^ https://www.thecuppingacademy.co.za%{REQUEST_URI} [L,R=301]
 
+  # Only the main site is open to search engines; the test address stays blocked
+  RewriteCond %{HTTP_HOST} ^tca\.getjeenius\.co\.za$ [NC]
+  RewriteRule ^robots\.txt$ robots-test-address.txt [L]
+
   # Old site URLs → new pages
   RewriteRule ^index\.html$ / [L,R=301]
   RewriteRule ^story\.html$ /about [L,R=301]

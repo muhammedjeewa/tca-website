@@ -2,10 +2,10 @@
   "course": {
     "slug": "cupping-practitioner-programme",
     "title": "Cupping Therapy Practitioner Programme",
-    "subtitle": "The complete eight-module academy programme",
+    "subtitle": "The complete academy programme: 8 modules + 2 bonus modules",
     "price": 6000,
     "pass_mark": 70,
-    "description": "Ten modules that take you from the welcome and your professional arsenal to zero-compromise safety, the science of wet cupping, the meridian grid, anatomy, the full Hijama protocol, precision targeting, the TCA 11 step process and building your practice."
+    "description": "8 modules + 2 bonus modules that take you from the welcome and your professional arsenal to zero-compromise safety, the science of wet cupping, the meridian grid, anatomy, the full Hijama protocol, precision targeting, the TCA 11 step process and building your practice."
   },
   "modules": [
     {
@@ -1655,7 +1655,7 @@
     {
       "num": "09",
       "title": "TCA 11 Step Process",
-      "tag": "Procedure",
+      "tag": "Bonus module",
       "icon": "clipboard",
       "summary": "The complete TCA session from start to finish: setup and relaxation, neck energy harmonisation, muscle flow therapy, massage and dry cupping, the wet cupping procedure, purification, slot support, the energy elixir and the session takeaway.",
       "lessons": [
@@ -1829,7 +1829,7 @@
     {
       "num": "10",
       "title": "Building Your Practice",
-      "tag": "Marketing",
+      "tag": "Bonus module",
       "icon": "rocket",
       "summary": "Market your practice with confidence: your brand, social media posts, WhatsApp Business, a website and Google profile, reviews and referrals, and how to get professional help from Jeenius Marketing.",
       "lessons": [
